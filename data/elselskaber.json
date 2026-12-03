@@ -1,7 +1,7 @@
 {
  "kilde": "SkiftElaftale.dk",
  "licens": "CC BY 4.0",
- "tjekket": "2026-11-20",
+ "tjekket": "2026-12-03",
  "note": "Priser inkl. moms. tillaeg_oere = øre/kWh oven i spotpris. abo_kr_md = kr./md. gebyr_kr_aar = faste gebyrer ved billigste betalingsmåde.",
  "selskaber": [
   {
@@ -704,6 +704,175 @@
     }
    ],
    "score": 2.7
+  },
+  {
+   "navn": "Vindstød",
+   "slug": "vindstoed",
+   "url": "https://skiftelaftale.dk/elselskaber/vindstoed/",
+   "hjemmeside": "https://www.vindstoed.dk",
+   "partner": false,
+   "binding_mdr": 0,
+   "betaling": "Forud (aconto)",
+   "gebyr_kr_aar": 0,
+   "aftaler": [
+    {
+     "navn": "BasisVind",
+     "tillaeg_oere": 5,
+     "abo_kr_md": 0,
+     "trin": null,
+     "gebyr_kr_aar": 0,
+     "gebyr_oere_kwh": 0,
+     "aarspris_2000": 100,
+     "aarspris_4000": 200,
+     "aarspris_8000": 400
+    },
+    {
+     "navn": "VE Flex",
+     "tillaeg_oere": 7,
+     "abo_kr_md": 0,
+     "trin": null,
+     "gebyr_kr_aar": 0,
+     "gebyr_oere_kwh": 0,
+     "aarspris_2000": 140,
+     "aarspris_4000": 280,
+     "aarspris_8000": 560
+    },
+    {
+     "navn": "TimeEl",
+     "tillaeg_oere": 49,
+     "abo_kr_md": 39,
+     "trin": null,
+     "gebyr_kr_aar": 0,
+     "gebyr_oere_kwh": 0,
+     "aarspris_2000": 1448,
+     "aarspris_4000": 2428,
+     "aarspris_8000": 4388
+    }
+   ]
+  },
+  {
+   "navn": "Energi Fyn",
+   "slug": "energi-fyn",
+   "url": "https://skiftelaftale.dk/elselskaber/energi-fyn/",
+   "hjemmeside": "https://www.energifyn.dk",
+   "partner": false,
+   "binding_mdr": 0,
+   "betaling": "Forud (aconto)",
+   "gebyr_kr_aar": 16.24,
+   "aftaler": [
+    {
+     "navn": "SpotEl",
+     "tillaeg_oere": 10,
+     "abo_kr_md": 20,
+     "trin": null,
+     "gebyr_kr_aar": 16.24,
+     "gebyr_oere_kwh": 0,
+     "aarspris_2000": 456,
+     "aarspris_4000": 656,
+     "aarspris_8000": 1056
+    },
+    {
+     "navn": "FynskSupportEl",
+     "tillaeg_oere": 10,
+     "abo_kr_md": 20,
+     "trin": null,
+     "gebyr_kr_aar": 16.24,
+     "gebyr_oere_kwh": 0,
+     "aarspris_2000": 456,
+     "aarspris_4000": 656,
+     "aarspris_8000": 1056
+    }
+   ]
+  },
+  {
+   "navn": "Bornholms Energi",
+   "slug": "bornholms-energi",
+   "url": "https://skiftelaftale.dk/elselskaber/bornholms-energi/",
+   "hjemmeside": "https://beof.dk",
+   "partner": false,
+   "binding_mdr": 0,
+   "betaling": "Bagud",
+   "gebyr_kr_aar": 0,
+   "aftaler": [
+    {
+     "navn": "TimeEnergi",
+     "tillaeg_oere": 6.25,
+     "abo_kr_md": 20,
+     "trin": null,
+     "gebyr_kr_aar": 0,
+     "gebyr_oere_kwh": 0,
+     "aarspris_2000": 365,
+     "aarspris_4000": 490,
+     "aarspris_8000": 740
+    },
+    {
+     "navn": "TimeEnergi med bornholmsk strøm",
+     "tillaeg_oere": 6.25,
+     "abo_kr_md": 20,
+     "trin": null,
+     "gebyr_kr_aar": 0,
+     "gebyr_oere_kwh": 3.75,
+     "aarspris_2000": 440,
+     "aarspris_4000": 640,
+     "aarspris_8000": 1040
+    }
+   ]
+  },
+  {
+   "navn": "Samstrøm",
+   "slug": "samstroem",
+   "url": "https://skiftelaftale.dk/elselskaber/samstroem/",
+   "hjemmeside": "https://www.samstrom.dk",
+   "partner": false,
+   "binding_mdr": 0,
+   "betaling": "Forud (aconto)",
+   "gebyr_kr_aar": 0,
+   "aftaler": [
+    {
+     "navn": "REN SPOT",
+     "tillaeg_oere": 7,
+     "abo_kr_md": 17.5,
+     "trin": null,
+     "gebyr_kr_aar": 0,
+     "gebyr_oere_kwh": 0,
+     "aarspris_2000": 350,
+     "aarspris_4000": 490,
+     "aarspris_8000": 770
+    },
+    {
+     "navn": "REN SPAR",
+     "tillaeg_oere": 0,
+     "abo_kr_md": 40,
+     "trin": null,
+     "gebyr_kr_aar": 0,
+     "gebyr_oere_kwh": 0,
+     "aarspris_2000": 480,
+     "aarspris_4000": 480,
+     "aarspris_8000": 480
+    },
+    {
+     "navn": "REN SPOT Grøn Profil",
+     "tillaeg_oere": 10,
+     "abo_kr_md": 17.5,
+     "trin": null,
+     "gebyr_kr_aar": 0,
+     "gebyr_oere_kwh": 0,
+     "aarspris_2000": 410,
+     "aarspris_4000": 610,
+     "aarspris_8000": 1010
+    },
+    {
+     "navn": "REN SPAR Grøn Profil",
+     "tillaeg_oere": 3,
+     "abo_kr_md": 40,
+     "trin": null,
+     "gebyr_kr_aar": 0,
+     "gebyr_oere_kwh": 0,
+     "aarspris_2000": 540,
+     "aarspris_4000": 600,
+     "aarspris_8000": 720
+    }
+   ]
   }
  ]
 }

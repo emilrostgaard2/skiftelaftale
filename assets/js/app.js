@@ -313,9 +313,26 @@
       return Object.keys(m).sort().map(function (k) { return { t: m[k].t, ore: m[k].sum / m[k].n * 100 * 1.25 }; });
     }
     var visDag = live.getAttribute('data-start') === 'imorgen' ? 'imorgen' : 'idag', sidste = null;
+    function maxTidag(a) { return a.reduce(function (p, c) { return !p || c.ore > p.ore ? c : p; }, null); }
+    // Pris i alt: spot + nettarif (dit netselskab) + Energinets tariffer + elafgift, alt inkl. moms
+    var modus = 'alt', NETD = null, PN = null, mitNet = {}, valgtTime = null;
+    try { modus = localStorage.getItem('pris-modus') === 'spot' ? 'spot' : 'alt'; mitNet = JSON.parse(localStorage.getItem('mit-net')) || {}; } catch (e) {}
+    if (!$('#graf') || $('#graf').hasAttribute('hidden')) modus = 'spot'; // små pris-felter uden graf viser altid ren spotpris
+    var STDNET = { DK1: 'n1', DK2: 'radius' };
+    function netNu() { if (!NETD) return null; var k = mitNet.net; if (!k || !NETD.net[k] || NETD.net[k].omraade !== omr) k = STDNET[omr]; return NETD.net[k] ? { k: k, n: NETD.net[k], egen: k === mitNet.net } : null; }
+    function tillaegTime(n, h) { var st = NETD.stat; return { net: (n.tarif[h] || 0) * 1.25, energinet: (st.system + st.transmission) * 1.25, afgift: st.elafgift * 1.25 }; }
+    var netKlar = hentJson('/data/nettariffer.json?d=' + dagStr(new Date())).then(function (d) { if (d && d.net && d.stat) NETD = d; }).catch(function () {});
+    function hentPN() { return PN ? Promise.resolve(PN) : hentJson('/data/postnr.json').then(function (d) { PN = d; return d; }); }
     function vis(res) {
       sidste = res;
       var timer = tilTimer(res.raekker), nu = new Date(), idag = res.gammel || dagStr(nu);
+      var nt = netNu(), alt = modus === 'alt' && !!nt;
+      timer.forEach(function (x) { x.spot = x.ore; if (nt) { x.d = tillaegTime(nt.n, x.t.getHours()); x.ialt = x.spot + x.d.net + x.d.energinet + x.d.afgift; if (alt) x.ore = x.ialt; } });
+      var prisNavn = alt ? 'Pris i alt' : 'Spotpris';
+      var tit = $('.live-top > p'); if (tit) tit.innerHTML = '<span class="puls"></span>' + (alt ? 'Pris i alt inkl. moms · ' + nt.n.navn : 'Spotpris inkl. moms');
+      var pvT = $('#pv-tekst'); if (pvT) pvT.textContent = alt ? 'Du ser spotpris, nettarif til ' + nt.n.navn + ', Energinets tariffer, elafgift og moms. Dit elselskabs tillæg og abonnement er ikke med.' + (nt.egen ? '' : ' Skriv dit postnummer for at se prisen hos dit eget netselskab.') : 'Du ser kun spotprisen inkl. moms. Nettarif, Energinets tariffer og elafgift kommer oveni.';
+      $$('.pv-modus button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === modus ? 'true' : 'false'); });
+      var pvS = $('#pv-net'); if (pvS && nt && pvS.value !== nt.k) pvS.value = nt.k;
       var UG = ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'], MDN = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'];
       var note = $('#pris-note'), grafEl = $('#graf');
       if (res.gammel) {
@@ -351,24 +368,26 @@
           var h = Math.max(3, (x.ore - bund) / span * 100);
           var kl = x.ore <= lavG ? ' lav' : (x.ore >= hojG ? ' hoj' : '');
           if (erIdag && !res.gammel && x.t.getHours() === nu.getHours()) kl += ' nu';
-          return '<div class="s' + kl + '" tabindex="0" style="height:' + h.toFixed(1) + '%;animation-delay:' + (i * 18) + 'ms" data-t="kl. ' + pad(x.t.getHours()) + ': ' + krf(x.ore) + ' kr."></div>';
+          return '<div class="s' + kl + '" tabindex="0" data-i="' + i + '" style="height:' + h.toFixed(1) + '%;animation-delay:' + (i * 18) + 'ms" data-t="kl. ' + pad(x.t.getHours()) + ': ' + krf(x.ore) + ' kr."></div>';
         }).join('');
-        graf.setAttribute('aria-label', 'Spotpris time for time i dag i ' + omr + '. Lavest ' + krf(min) + ' kr., højest ' + krf(max) + ' kr. pr. kWh inkl. moms.');
+        graf.setAttribute('aria-label', prisNavn + ' time for time ' + (erIdag ? 'i dag' : 'i morgen') + ' i ' + omr + '. Lavest ' + krf(min) + ' kr., højest ' + krf(max) + ' kr. pr. kWh inkl. moms.');
       }
       var imorgen = timer.filter(function (x) { return dagStr(x.t) > idag; });
       var im = $('#imorgen');
       if (im) im.textContent = imorgen.length >= 20
-        ? 'I morgen ligger gennemsnittet på ' + krf(imorgen.reduce(function (a, b) { return a + b.ore; }, 0) / imorgen.length) + ' kr./kWh inkl. moms.'
+        ? (function () { var sm = imorgen.reduce(function (a, b) { return a + b.ore; }, 0) / imorgen.length, si = dagIdag.length ? dagIdag.reduce(function (a, b) { return a + b.ore; }, 0) / dagIdag.length : 0, pc = si > 0 ? Math.round((sm - si) / si * 100) : 0;
+            return 'I morgen ligger gennemsnittet på ' + krf(sm) + ' kr./kWh inkl. moms' + (si > 0 && pc !== 0 ? '. Det er ' + Math.abs(pc) + ' % ' + (pc < 0 ? 'billigere' : 'dyrere') + ' end i dag.' : '.'); })()
         : 'Morgendagens priser offentliggøres normalt omkring kl. 13.';
       // Tabel time for time
       var tb = $('#timetabel');
       if (tb) {
-        var cap = $('#tt-cap'); if (cap) cap.textContent = 'Spotpris time for time ' + (erIdag ? 'i dag' : 'i morgen') + ', ' + (omr === 'DK1' ? 'Vestdanmark (DK1)' : 'Østdanmark (DK2)');
+        var th = tb.parentNode.querySelector('thead th:nth-child(2)'); if (th) th.textContent = prisNavn + ' inkl. moms';
+        var cap = $('#tt-cap'); if (cap) cap.textContent = prisNavn + ' time for time ' + (erIdag ? 'i dag' : 'i morgen') + ', ' + (omr === 'DK1' ? 'Vestdanmark (DK1)' : 'Østdanmark (DK2)');
         tb.innerHTML = dag.map(function (x) {
           var d = x.ore - snit, niv = x.ore <= min + (max - min) * 0.33 ? ['gron', 'Billig'] : (x.ore >= min + (max - min) * 0.72 ? ['rod', 'Dyr'] : ['', 'Middel']);
           var erNu = erIdag && x.t.getHours() === nu.getHours();
           return '<tr' + (erNu ? ' class="vinder"' : '') + '><th scope="row" data-label="Time">kl. ' + pad(x.t.getHours()) + '–' + pad((x.t.getHours() + 1) % 24) + (erNu ? ' <span class="maerke gul">Nu</span>' : '') + '</th>' +
-            '<td class="tal" data-label="Spotpris inkl. moms"><b>' + krf(x.ore) + ' kr.</b></td><td class="tal" data-label="Mod døgnets snit">' + (d >= 0 ? '+' : '−') + krf(Math.abs(d)) + ' kr.</td>' +
+            '<td class="tal" data-label="' + prisNavn + ' inkl. moms"><b>' + krf(x.ore) + ' kr.</b></td><td class="tal" data-label="Mod døgnets snit">' + (d >= 0 ? '+' : '−') + krf(Math.abs(d)) + ' kr.</td>' +
             '<td data-label="Niveau"><span class="maerke ' + niv[0] + '">' + niv[1] + '</span></td></tr>';
         }).join('');
       }
@@ -386,10 +405,41 @@
       var ek = $('#eksempler');
       if (ek) {
         var nuPris = (erIdag ? nuT.ore : snit) / 100, fmtKr = function (n) { return n.toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' kr.'; };
+        var rest = erIdag ? dagIdag.filter(function (x) { return x.t.getHours() >= nu.getHours(); }).concat(harImorgen ? dagImorgen : []) : dag;
+        var bil = rest.reduce(function (a, b) { return !a || b.ore < a.ore ? b : a; }, null) || nuT;
+        var bilTid = (erIdag && dagStr(bil.t) > idag ? 'i morgen ' : '') + 'kl. ' + pad(bil.t.getHours());
         ek.innerHTML = [['En vask (0,8 kWh)', 0.8], ['En opvask (1 kWh)', 1], ['En tur i tørretumbleren (2 kWh)', 2], ['Opladning af elbil (40 kWh)', 40]].map(function (x) {
-          return '<li><span>' + x[0] + '</span><b class="tal">' + fmtKr(x[1] * nuPris) + '</b><small>billigst i dag: ' + fmtKr(x[1] * min / 100) + '</small></li>'; }).join('');
+          var nuK = x[1] * nuPris, bilK = x[1] * bil.ore / 100, spar = nuK - bilK;
+          return '<li><span>' + x[0] + '</span><b class="tal">' + fmtKr(nuK) + '</b><small>billigst ' + bilTid + ': ' + fmtKr(bilK) + (spar >= 0.05 ? ' · spar ' + fmtKr(spar) : '') + '</small></li>'; }).join('');
+        var ekN = ek.parentNode.querySelector('p.svag'); if (ekN) ekN.textContent = alt ? 'Regnet med prisen i alt hos ' + nt.n.navn + ' inkl. moms. Dit elselskabs tillæg kommer oveni.' : 'Kun selve spotprisen inkl. moms. Tariffer og elselskabets tillæg kommer oveni.';
+        var ekH = ek.parentNode.querySelector('h2'); if (ekH) ekH.textContent = erIdag ? 'Hvad koster det lige nu?' : 'Hvad koster det i morgen (gennemsnit)?';
       }
-      try { document.dispatchEvent(new CustomEvent('elpris', { detail: { nu: nuT.ore, min: min, max: max, snit: snit } })); } catch (e) {}
+      var pd = $('#pv-dele');
+      if (pd) {
+        if (!nt) pd.hidden = true; else {
+          var vt = (valgtTime !== null && dag[valgtTime]) ? dag[valgtTime] : nuT, dele = [['Spotpris', vt.spot], ['Nettarif til ' + nt.n.navn, vt.d.net], ['Energinets tariffer', vt.d.energinet], ['Elafgift', vt.d.afgift]], tot = vt.ialt, bredde = Math.max(tot, 1);
+          pd.hidden = false;
+          pd.innerHTML = '<h3>Sådan er prisen sat sammen kl. ' + pad(vt.t.getHours()) + '–' + pad((vt.t.getHours() + 1) % 24) + (erIdag ? '' : ' i morgen') + '</h3><ul class="hr-dele">' + dele.map(function (r) {
+            return '<li><span>' + r[0] + '</span><span class="hr-bar"><i style="width:' + Math.max(1, Math.max(r[1], 0) / bredde * 100).toFixed(1) + '%"></i></span><b class="tal">' + krf(r[1]) + ' kr.</b></li>'; }).join('') +
+            '<li class="sum"><span>I alt pr. kWh</span><span></span><b class="tal">' + krf(tot) + ' kr.</b></li></ul><p class="lille">Alle beløb er inkl. moms. Tryk på en søjle i grafen for at se en anden time. Oveni kommer dit elselskabs tillæg og abonnement samt netabonnement på ' + Math.round(nt.n.abo * 1.25) + ' kr. om måneden.</p>';
+        }
+      }
+      var sv = dag.map(function (x) { return x.spot; });
+      // Det levende svar: billigste time og billigste tre timer i træk, i dag og i morgen
+      var sb = $('#svar-billigst');
+      if (sb && dagIdag.length) {
+        var lavest = function (a) { return a.reduce(function (p, c) { return !p || c.ore < p.ore ? c : p; }, null); };
+        var tre = function (a) { var b = null; for (var i = 0; i + 3 <= a.length; i++) { var s = a[i].ore + a[i + 1].ore + a[i + 2].ore; if (!b || s < b.s) b = { i: i, s: s }; } return b; };
+        var kl2 = function (x) { return 'kl. ' + pad(x.t.getHours()) + '–' + pad((x.t.getHours() + 1) % 24); };
+        var hos = alt ? ' i alt hos ' + nt.n.navn : ' i spotpris';
+        var li = lavest(dagIdag), ri = dagIdag.filter(function (x) { return x.t.getHours() >= nu.getHours(); }), t3 = tre(ri.concat(harImorgen ? dagImorgen : []));
+        var s = '<b>I dag er strømmen billigst ' + kl2(li) + '</b>, hvor en kWh koster ' + krf(li.ore) + ' kr.' + hos + '. Dyrest er ' + kl2(maxTidag(dagIdag)) + ' med ' + krf(maxTidag(dagIdag).ore) + ' kr.';
+        if (t3 && !res.gammel) { var kilde3 = ri.concat(harImorgen ? dagImorgen : []), a3 = kilde3[t3.i], b3 = kilde3[t3.i + 2]; s += ' Skal du bruge tre timer i træk fra nu, er det billigst ' + (dagStr(a3.t) > idag ? 'i morgen ' : '') + 'kl. ' + pad(a3.t.getHours()) + '–' + pad((b3.t.getHours() + 1) % 24) + ' (snit ' + krf(t3.s / 3) + ' kr.).'; }
+        if (harImorgen) { var lm = lavest(dagImorgen), sm2 = dagImorgen.reduce(function (p, c) { return p + c.ore; }, 0) / dagImorgen.length, si2 = dagIdag.reduce(function (p, c) { return p + c.ore; }, 0) / dagIdag.length; s += ' <b>I morgen er den billigst ' + kl2(lm) + '</b> med ' + krf(lm.ore) + ' kr. Gennemsnittet i morgen er ' + krf(sm2) + ' kr. mod ' + krf(si2) + ' kr. i dag.'; }
+        else s += ' Morgendagens priser kommer omkring kl. 13.';
+        sb.innerHTML = s;
+      }
+      try { document.dispatchEvent(new CustomEvent('elpris', { detail: { nu: nuT.spot, min: Math.min.apply(0, sv), max: Math.max.apply(0, sv), snit: sv.reduce(function (a, b) { return a + b; }, 0) / sv.length } })); } catch (e) {}
       
       saet('#hentet', 'kl. ' + pad(nu.getHours()) + '.' + pad(nu.getMinutes()));
       saet('#kilde', res.kilde);
@@ -411,13 +461,56 @@
       hentReserve(o, true)
         .catch(function (e1) { sidsteFejl = 'Server: ' + (e1 && e1.message || e1); return hentEnerginet(o); })
         .catch(function (e2) { sidsteFejl += ' | Energinet: ' + (e2 && e2.message || e2); return hentReserve(o); })
-        .then(function (res) { if (!res.gammel) gem(o, res); vis(res); })
+        .then(function (res) { if (!res.gammel) gem(o, res); return netKlar.then(function () { valgtTime = null; vis(res); }); })
         .catch(function (e3) { sidsteFejl += ' | Reserve: ' + (e3 && e3.message || e3); if (!kopi) fejl(); });
     }
     $$('.dagvalg button').forEach(function (b) { b.addEventListener('click', function () { if (b.disabled) return; visDag = b.dataset.d; if (sidste) vis(sidste); }); });
     $$('.omraade:not(.dagvalg) button').forEach(function (b) { b.addEventListener('click', function () {
       omr = b.dataset.o; try { localStorage.setItem('omraade', omr); } catch (e) {} hent();
     }); });
+    // Betjening: pris i alt / kun spot, postnummer og netselskab
+    var topEl = $('.live-top', live), grafBoks = $('#graf') && $('#graf').parentNode;
+    if (topEl && $('#graf') && !$('#graf').hasAttribute('hidden')) {
+      var pv = document.createElement('div'); pv.className = 'pv';
+      pv.innerHTML = '<div class="pv-modus" role="group" aria-label="Vælg pris"><button type="button" data-m="alt" aria-pressed="' + (modus === 'alt') + '">Pris i alt</button><button type="button" data-m="spot" aria-pressed="' + (modus === 'spot') + '">Kun spotpris</button></div>' +
+        '<label class="pv-pn">Dit postnummer <input type="text" id="pv-postnr" inputmode="numeric" maxlength="4" autocomplete="postal-code" placeholder="fx 8000" value="' + String(mitNet.postnr || '').replace(/[^0-9]/g, '') + '"></label>' +
+        '<label class="pv-ns">Netselskab <select id="pv-net"></select></label><p class="pv-tekst lille" id="pv-tekst" aria-live="polite"></p>';
+      topEl.parentNode.insertBefore(pv, topEl.nextSibling);
+      if (grafBoks) { var pd0 = document.createElement('div'); pd0.id = 'pv-dele'; pd0.className = 'pv-dele'; pd0.hidden = true; grafBoks.appendChild(pd0); }
+      var gemNet = function () { try { localStorage.setItem('mit-net', JSON.stringify(mitNet)); } catch (e) {} };
+      var vaelgNet = function (k) {
+        if (!NETD || !NETD.net[k]) return;
+        mitNet.net = k; gemNet(); valgtTime = null;
+        if (NETD.net[k].omraade !== omr) { omr = NETD.net[k].omraade; try { localStorage.setItem('omraade', omr); } catch (e) {} hent(); } else if (sidste) vis(sidste);
+      };
+      netKlar.then(function () {
+        var sel = $('#pv-net'); if (!NETD) { pv.hidden = true; return; }
+        sel.innerHTML = Object.keys(NETD.net).sort(function (a, b) { return NETD.net[a].navn.localeCompare(NETD.net[b].navn, 'da'); }).map(function (k) { return '<option value="' + k + '">' + NETD.net[k].navn + '</option>'; }).join('');
+        var n0 = netNu(); if (n0) sel.value = n0.k;
+        sel.addEventListener('change', function () { vaelgNet(sel.value); });
+      });
+      $('#pv-postnr').addEventListener('input', function () {
+        var v = this.value.replace(/[^0-9]/g, ''); if (v.length !== 4) return;
+        hentPN().then(function (pn) {
+          var x = pn[String(+v)] || pn[v], a = x ? (Array.isArray(x) ? x : (x.net || [])) : [];
+          a = a.filter(function (k) { return NETD && NETD.net[k]; });
+          var t = $('#pv-tekst');
+          if (!a.length) { if (t) t.textContent = 'Vi kender ikke postnummer ' + v + '. Vælg dit netselskab i listen. Navnet står på din elregning.'; return; }
+          mitNet.postnr = v; vaelgNet(a[0]);
+          if (a.length > 1 && t) t.textContent += ' I ' + v + ' er der flere netselskaber: ' + a.map(function (k) { return NETD.net[k].navn; }).join(', ') + '. Vælg det rigtige i listen.';
+        }).catch(function () {});
+      });
+      pv.addEventListener('click', function (e) { var b = e.target.closest('.pv-modus button'); if (!b) return; modus = b.dataset.m; try { localStorage.setItem('pris-modus', modus); } catch (e2) {} if (sidste) vis(sidste); });
+      $('#graf').addEventListener('click', function (e) { var s = e.target.closest('.s'); if (!s || !s.hasAttribute('data-i')) return; valgtTime = +s.getAttribute('data-i'); if (sidste) vis(sidste); var p = $('#pv-dele'); if (p && p.scrollIntoView && window.innerWidth < 700) p.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+    }
+    // Hold "lige nu" frisk: tegn om ved timeskift, og hent nye tal hvert 10. minut, når fanen er synlig
+    var sidsteTime = new Date().getHours(), sidstHentet = Date.now();
+    setInterval(function () {
+      if (document.hidden) return;
+      var h = new Date().getHours();
+      if (Date.now() - sidstHentet > 10 * 60 * 1000) { sidstHentet = Date.now(); sidsteTime = h; hent(); }
+      else if (h !== sidsteTime) { sidsteTime = h; valgtTime = null; if (sidste) vis(sidste); }
+    }, 60000);
     hent();
   }
 

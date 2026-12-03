@@ -133,4 +133,53 @@
     document.addEventListener('mit-el', visGuide);
     if (mitEl().gdone) setTimeout(visGuide, 0);
   }
+
+  /* ---------- C: Hele elregningen i ranglisten og pristabellerne ---------- */
+  var tabeller = $$('table.rang.rt'), hhrk = $('#hh-rk');
+  if (tabeller.length || hhrk) {
+    var bar = document.createElement('div'); bar.className = 'hel-bar';
+    bar.innerHTML = '<p class="hel-h"><b>Se hele elregningen</b> <span>Priserne her er kun elselskabets del. Skriv dit postnummer, så lægger vi spotpris, nettarif og afgifter oveni.</span></p>' +
+      '<div class="hel-f"><label>Dit postnummer<input type="text" inputmode="numeric" maxlength="4" autocomplete="postal-code" class="hel-pn" placeholder="fx 8000"></label><label>Netselskab<select class="hel-net"><option value="">Vælg netselskab …</option></select></label><button type="button" class="hel-ryd" hidden>Vis kun elselskabets del</button></div><p class="hel-t lille" aria-live="polite"></p>';
+    var anker = hhrk ? hhrk : (tabeller[0].closest('.rang-blok') || tabeller[0].closest('.tabel-rul') || tabeller[0]);
+    anker.parentNode.insertBefore(bar, anker);
+    var pn = $('.hel-pn', bar), sl = $('.hel-net', bar), tx = $('.hel-t', bar), ryd = $('.hel-ryd', bar), aktiv = false;
+    var kwhAf = function (t) { var m = ((t.getAttribute('aria-label') || '') + ' ' + ((t.querySelector && t.querySelector('caption') || {}).textContent || '')).match(/ved ([\d.]+) kWh/); return m ? +m[1].replace(/\./g, '') : 4000; };
+    var tegnC = function () {
+      $$('.hel-linje').forEach(function (e) { e.remove(); });
+      var net = gemt.net; ryd.hidden = !(aktiv && net);
+      if (!aktiv || !net || !D || !D.net[net]) { tx.textContent = ''; return; }
+      var n = D.net[net];
+      tabeller.forEach(function (t) {
+        var kwh = kwhAf(t.closest('.tabel-rul') || t), f = faelles(net, kwh);
+        $$('tr[data-pris]', t).forEach(function (r) {
+          var c = $('td.pris', r); if (!c) return; var tot = +r.getAttribute('data-pris') + f.aar;
+          var s = document.createElement('small'); s.className = 'hel-linje'; s.innerHTML = 'Hele regningen: <b>' + kr(tot / 12) + '</b> pr. md.'; c.appendChild(s);
+        });
+      });
+      if (hhrk) {
+        var akt = $('.hh-faner button[aria-pressed="true"], .hh-faner button.on'), kwh2 = akt ? +akt.getAttribute('data-kwh') : 4000, f2 = faelles(net, kwh2 || 4000);
+        $$('.hh-r', hhrk).forEach(function (r) {
+          var s0 = S.filter(function (x) { return x.slug === r.getAttribute('data-slug'); })[0], c = $('.hh-pr', r); if (!s0 || !c) return;
+          var tot = selskabPris(s0, kwh2 || 4000).aar + f2.aar, s = document.createElement('small'); s.className = 'hel-linje'; s.innerHTML = 'Hele regningen: <b>' + kr(tot / 12) + '</b> pr. md.'; c.appendChild(s);
+        });
+      }
+      tx.innerHTML = 'Hele regningen er regnet med ' + esc(n.navn) + ' som netselskab, spotprisen de seneste 30 dage, Energinets tariffer, elafgift og moms. Beløbet er et skøn for et jævnt forbrug. <a href="' + rod + 'kwh-pris/#hele-regningen">Se hele regnestykket</a>.';
+    };
+    var saet = function (k) { gemt.net = k; gem(); aktiv = true; if (sl.value !== k) sl.value = k; tegnC(); };
+    hentData().then(function () {
+      sl.innerHTML = netValg(gemt.net || '');
+      if (gemt.postnr) pn.value = gemt.postnr;
+      pn.addEventListener('input', function () {
+        var v = pn.value.replace(/\D/g, '').slice(0, 4); pn.value = v; if (v.length < 4) return;
+        var ks = netFraPostnr(v); gemt.postnr = v;
+        if (!ks.length) { gem(); tx.textContent = 'Vi kender ikke postnummer ' + v + '. Vælg dit netselskab i listen. Navnet står på din elregning.'; return; }
+        saet(ks[0]);
+        if (ks.length > 1) tx.innerHTML += ' I ' + v + ' er der flere netselskaber. Vælg det rigtige i listen.';
+      });
+      sl.addEventListener('change', function () { if (sl.value) saet(sl.value); });
+      ryd.addEventListener('click', function () { aktiv = false; tegnC(); });
+      if (hhrk && 'MutationObserver' in window) { var lås = false; new MutationObserver(function () { if (lås || !aktiv) return; lås = true; tegnC(); setTimeout(function () { lås = false; }, 0); }).observe(hhrk, { childList: true }); }
+      $$('.hh-faner button').forEach(function (b) { b.addEventListener('click', function () { setTimeout(tegnC, 30); }); });
+    }).catch(function () { bar.remove(); });
+  }
 })();

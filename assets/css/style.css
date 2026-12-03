@@ -1365,3 +1365,47 @@ a{color:var(--v2-dyb)}
 .graf .s:nth-last-child(-n+2):hover::after,.graf .s:nth-last-child(-n+2):focus::after{left:auto;right:0;transform:none}
 .graf .s:hover{filter:brightness(.88)}
 .pris-note{margin:0 0 12px;padding:10px 14px;border-radius:8px;background:#FFF4D1;border:1px solid #F0C24B;color:#4A3A00;font-size:.95rem}
+
+/* v33: pris i alt, postnummer og prisens dele i elpris-grafen */
+.pv{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;margin:12px 0 4px}
+.pv-modus{display:inline-flex;background:#F3F4F6;border-radius:8px;padding:4px;gap:4px}
+.pv-modus button{border:1px solid transparent;background:transparent;font:600 .95rem var(--tekst);color:var(--nat-2);padding:8px 14px;border-radius:7px;cursor:pointer;min-height:44px}
+.pv-modus button[aria-pressed="true"]{background:#fff;color:var(--nat);border-color:var(--kant)}
+.pv label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--nat-2)}
+.pv input,.pv select{font:inherit;font-weight:400;min-height:44px;padding:8px 10px;border:1px solid var(--kant);border-radius:8px;background:#fff;color:var(--nat)}
+.pv input{width:7.5em}.pv select{max-width:15em}
+.pv-tekst{flex:1 1 100%;margin:0;color:var(--nat-2)}
+.pv-dele{margin-top:16px;padding-top:14px;border-top:1px solid var(--kant)}
+.pv-dele h3{margin:0 0 8px;font-size:1.02rem}
+.pv-dele .lille{margin:8px 0 0;color:var(--nat-2)}
+.graf .s{cursor:pointer}
+@media(max-width:560px){.pv label{flex:1 1 40%}.pv select{max-width:none;width:100%}.pv-modus{flex:1 1 100%}.pv-modus button{flex:1}}
+.pv .lille,.pv-dele .lille{font-size:.9rem;line-height:1.45}
+.pv-dele .hr-dele li.sum{grid-template-columns:1fr auto}.pv-dele .hr-dele li.sum span:nth-child(2){display:none}
+
+/* v34: hele elregningen i sammenligningen */
+.hel-bar{background:#F3F7F5;border:1px solid var(--kant);border-radius:10px;padding:14px 16px;margin:14px 0 16px}
+.hel-h{margin:0 0 10px;line-height:1.4}.hel-h span{color:var(--nat-2)}
+.hel-f{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}
+.hel-f label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--nat-2)}
+.hel-f input,.hel-f select{font:inherit;font-weight:400;min-height:44px;padding:8px 10px;border:1px solid var(--kant);border-radius:8px;background:#fff;color:var(--nat)}
+.hel-f input{width:7.5em}.hel-f select{max-width:16em}
+.hel-ryd{min-height:44px;padding:8px 12px;border:1px solid var(--kant);border-radius:8px;background:#fff;font:600 .9rem var(--tekst);color:var(--nat-2);cursor:pointer}
+.hel-t{margin:10px 0 0;font-size:.9rem;color:var(--nat-2)}.hel-t:empty{display:none}
+.hel-linje{display:block;margin-top:4px;font-size:.82rem;color:var(--v2,#0a8a58);white-space:nowrap}.hel-linje b{font-weight:700}
+.hh-pr .hel-linje{white-space:normal}
+@media(max-width:560px){.hel-f label{flex:1 1 40%}.hel-f select{max-width:none;width:100%}}
+.hh-pr .hel-linje b,td.pris .hel-linje b{font:inherit;font-weight:700;font-size:inherit;color:inherit;display:inline}
+
+/* v34: historik-graf */
+.histgraf{margin:14px 0 6px}.histgraf svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--kant);border-radius:10px}
+.histgraf figcaption{font-size:.9rem;color:var(--nat-2);margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.histgraf figcaption i{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.histgraf figcaption i.stiplet{background:repeating-linear-gradient(90deg,#1D4ED8 0 6px,transparent 6px 10px)}
+@media(max-width:560px){.histgraf svg text{font-size:20px}}
+
+/* v36: reklameoplysning flyttet fra topbjælke til lister og sidefod */
+.rekl-linje{font-size:.86rem;line-height:1.45;color:var(--nat-3,#55605b);margin:10px 0 10px}
+.rekl-linje b{display:inline-block;font-size:.72rem;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
+.rekl-linje a{color:inherit;white-space:nowrap}
+.fod-rekl{font-size:.88rem;margin:22px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.16)}

@@ -282,6 +282,46 @@ def blok_hist(d):
         igang = k == d["opdateret"][:7]
         rk.append(f'<tr><th scope="row" data-label="Måned">{MD_NAVN[int(k[5:]) - 1].capitalize()} {k[:4]}{" (til og med i går)" if igang else ""}</th><td class="tal" data-label="Vestdanmark (DK1)"><b>{dk(m["DK1"]["snit"] * MOMS, 1)} øre</b></td><td class="tal" data-label="Østdanmark (DK2)"><b>{dk(m["DK2"]["snit"] * MOMS, 1)} øre</b></td><td class="tal" data-label="Timer med negativ pris (vest)">{m["DK1"]["neg_timer"]}</td></tr>')
     return "".join(rk)
+def hist_serie(d):
+    """Alle måneder: faste fra CSV'en + de nyeste fra dagens data. Giver [(måned, dk1_kr, dk2_kr)] inkl. moms."""
+    f = os.path.join(ROD, "elpriser", "historik", "elpriser-historik.csv"); m = {}
+    if os.path.exists(f):
+        for l in open(f, encoding="utf-8").read().splitlines():
+            p = l.split(";")
+            if len(p) >= 3 and p[0][:4].isdigit():
+                try: m[p[0]] = (float(p[1].replace(",", ".")) / 100, float(p[2].replace(",", ".")) / 100)
+                except ValueError: pass
+    for k, v in d.get("maaneder", {}).items():
+        if "DK1" in v and "DK2" in v: m[k] = (v["DK1"]["snit"] * MOMS / 100, v["DK2"]["snit"] * MOMS / 100)
+    return [(k, m[k][0], m[k][1]) for k in sorted(m)]
+
+def blok_hist_graf(d):
+    r = hist_serie(d)
+    if len(r) < 6: return ""
+    W, H, x0, x1, y0, y1 = 920, 380, 56, 880, 330, 24
+    top = max(max(a, b) for _, a, b in r); ymax = max(1.0, (int(top * 2) + 1) / 2)
+    X = lambda i: x0 + (x1 - x0) * i / (len(r) - 1); Y = lambda v: y0 - (y0 - y1) * v / ymax
+    kr2 = lambda v: f"{v:.2f}".replace(".", ",")
+    g = []; v = 0.0
+    while v <= ymax + 1e-9:
+        g.append(f'<line x1="{x0}" y1="{Y(v):.1f}" x2="{x1}" y2="{Y(v):.1f}" stroke="#E5E7EB"/><text x="{x0 - 8}" y="{Y(v) + 4:.1f}" text-anchor="end">{kr2(v)}</text>'); v += 0.5 if ymax <= 3 else 1.0
+    for i, (k, _, _) in enumerate(r):
+        if k[5:] == "01": g.append(f'<line x1="{X(i):.1f}" y1="{y0}" x2="{X(i):.1f}" y2="{y0 + 6}" stroke="#9CA3AF"/><text x="{X(i):.1f}" y="{y0 + 22}" text-anchor="start">{k[:4]}</text>')
+    p1 = " ".join(f"{X(i):.1f},{Y(a):.1f}" for i, (_, a, _) in enumerate(r)); p2 = " ".join(f"{X(i):.1f},{Y(b):.1f}" for i, (_, _, b) in enumerate(r))
+    im = max(range(len(r)), key=lambda i: r[i][1]); il = min(range(len(r)), key=lambda i: r[i][1]); n = len(r) - 1
+    navn = lambda k: f"{MD_NAVN[int(k[5:]) - 1]} {k[:4]}"
+    svg = (f'<figure class="histgraf"><svg viewBox="0 0 {W} {H}" role="img" aria-label="Gennemsnitlig spotpris pr. måned i kr. pr. kWh inkl. moms, {navn(r[0][0])} til {navn(r[-1][0])}. Højest i {navn(r[im][0])} med {kr2(r[im][1])} kr. i Vestdanmark, lavest i {navn(r[il][0])} med {kr2(r[il][1])} kr.">'
+           f'<g font-size="13" fill="#4B5563" font-family="inherit">{"".join(g)}</g>'
+           f'<polyline points="{p2}" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 4"/>'
+           f'<polyline points="{p1}" fill="none" stroke="#0A8A58" stroke-width="3" stroke-linejoin="round"/>'
+           f'<circle cx="{X(im):.1f}" cy="{Y(r[im][1]):.1f}" r="5" fill="#0A8A58"/><text x="{X(im) + 10:.1f}" y="{Y(r[im][1]) + 4:.1f}" font-size="13" fill="#111827" font-family="inherit">{navn(r[im][0]).capitalize()}: {kr2(r[im][1])} kr.</text>'
+           f'<circle cx="{X(n):.1f}" cy="{Y(r[n][1]):.1f}" r="5" fill="#0A8A58"/><text x="{X(n) - 10:.1f}" y="{Y(r[n][1]) - 12:.1f}" text-anchor="end" font-size="13" fill="#111827" font-family="inherit">{navn(r[n][0]).capitalize()}: {kr2(r[n][1])} kr.</text>'
+           f'</svg><figcaption><span><i style="background:#0A8A58"></i>Vestdanmark (DK1)</span><span><i class="stiplet"></i>Østdanmark (DK2)</span> Kr. pr. kWh inkl. moms, gennemsnit pr. måned. Den nyeste måned er til og med i går.</figcaption></figure>')
+    sidste12 = r[-12:]; s12 = sum(a for _, a, _ in sidste12) / len(sidste12)
+    tekst = (f'<p>Siden januar 2022 var strømmen dyrest i <b>{navn(r[im][0])}</b>, hvor en kWh i gennemsnit kostede {kr2(r[im][1])} kr. i Vestdanmark og {kr2(r[im][2])} kr. i Østdanmark. '
+             f'Billigst var <b>{navn(r[il][0])}</b> med {kr2(r[il][1])} kr. i vest. De seneste 12 måneder har gennemsnittet været {kr2(s12)} kr. i Vestdanmark.</p>')
+    return svg + tekst
+
 def skriv_hist_csv(d):
     f = os.path.join(ROD, "elpriser", "historik", "elpriser-historik.csv")
     if not os.path.exists(f): return
@@ -316,6 +356,7 @@ def byg(d):
             if "<!--NET:pt-" in h:
                 for k, v in profil_tal(d).items(): h = saet(h, "pt-" + k, v)
             if "<!--NET:hist-->" in h: h = saet(h, "hist", blok_hist(d))
+            if "<!--NET:hist-graf-->" in h: h = saet(h, "hist-graf", blok_hist_graf(d))
             for net in ("n1", "radius"):
                 if f"<!--NET:kwh-{net}-->" in h: h = saet(h, f"kwh-{net}", blok_kwh(d, net, rod))
             h = saet(h, "md-navn", MD_NAVN[int(d["opdateret"][5:7]) - 1] + " " + d["opdateret"][:4])
