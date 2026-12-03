@@ -282,9 +282,14 @@
       return hentJson('/data/spotpriser.json?d=' + dagStr(d) + '-' + pad(d.getHours())).then(function (j) {
         var idag = dagStr(d);
         var rk = ((j && j[omraade]) || []).map(function (x) { return { t: new Date(x[0]), kr: x[1] }; })
-          .filter(function (x) { return !isNaN(x.t) && isFinite(x.kr) && dagStr(x.t) >= idag; });
-        if (!rk.some(function (x) { return dagStr(x.t) === idag; })) throw new Error('Ingen priser for i dag i kopien');
-        return { kilde: 'Energi Data Service (Energinet), vores kopi fra ' + (j.hentet || 'i dag'), raekker: rk };
+          .filter(function (x) { return !isNaN(x.t) && isFinite(x.kr); });
+        if (!rk.length) throw new Error('Tom kopi');
+        var kilde = 'Energi Data Service (Energinet), vores kopi fra ' + (j.hentet || 'i dag');
+        var nye = rk.filter(function (x) { return dagStr(x.t) >= idag; });
+        if (nye.some(function (x) { return dagStr(x.t) === idag; })) return { kilde: kilde, raekker: nye };
+        // Kopien har ikke dagens tal: vis den seneste dag, vi har, og sig det tydeligt
+        var sidsteDag = rk.map(function (x) { return dagStr(x.t); }).sort().pop();
+        return { kilde: kilde, raekker: rk.filter(function (x) { return dagStr(x.t) === sidsteDag; }), gammel: sidsteDag };
       });
     }
     // Lokal kopi af seneste svar, så siden aldrig står tom, hvis begge kilder driller
@@ -305,7 +310,16 @@
     var visDag = live.getAttribute('data-start') === 'imorgen' ? 'imorgen' : 'idag', sidste = null;
     function vis(res) {
       sidste = res;
-      var timer = tilTimer(res.raekker), nu = new Date(), idag = dagStr(nu);
+      var timer = tilTimer(res.raekker), nu = new Date(), idag = res.gammel || dagStr(nu);
+      var UG = ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'], MDN = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'];
+      var note = $('#pris-note'), grafEl = $('#graf');
+      if (res.gammel) {
+        var gd = new Date(res.gammel + 'T12:00:00');
+        if (!note && grafEl && grafEl.parentNode) { note = document.createElement('p'); note.id = 'pris-note'; note.className = 'pris-note'; note.setAttribute('role', 'status'); grafEl.parentNode.insertBefore(note, grafEl); }
+        if (note) { note.hidden = false; note.textContent = 'Vi kan ikke hente dagens priser lige nu. Du ser priserne for ' + UG[gd.getDay()] + ' ' + gd.getDate() + '. ' + MDN[gd.getMonth()] + '. Prøv at genindlæse siden om lidt.'; }
+      } else if (note) note.hidden = true;
+      var nuTekst = $('.felt.nu > span');
+      if (nuTekst) nuTekst.textContent = res.gammel ? 'pr. kWh kl. ' + pad(nu.getHours()) + '–' + pad((nu.getHours() + 1) % 24) + ' den dag' : 'pr. kWh lige nu';
       var dagIdag = timer.filter(function (x) { return dagStr(x.t) === idag; });
       var dagImorgen = timer.filter(function (x) { return dagStr(x.t) > idag; }).slice(0, 25);
       var harImorgen = dagImorgen.length >= 20;
@@ -331,7 +345,7 @@
         graf.innerHTML = dag.map(function (x, i) {
           var h = Math.max(3, (x.ore - bund) / span * 100);
           var kl = x.ore <= lavG ? ' lav' : (x.ore >= hojG ? ' hoj' : '');
-          if (erIdag && x.t.getHours() === nu.getHours()) kl += ' nu';
+          if (erIdag && !res.gammel && x.t.getHours() === nu.getHours()) kl += ' nu';
           return '<div class="s' + kl + '" tabindex="0" style="height:' + h.toFixed(1) + '%;animation-delay:' + (i * 18) + 'ms" data-t="kl. ' + pad(x.t.getHours()) + ': ' + ore(x.ore) + ' øre"></div>';
         }).join('');
         graf.setAttribute('aria-label', 'Spotpris time for time i dag i ' + omr + '. Lavest ' + ore(min) + ' øre, højest ' + ore(max) + ' øre pr. kWh inkl. moms.');
@@ -392,7 +406,7 @@
       hentEnerginet(o)
         .catch(function (e1) { sidsteFejl = 'Energinet: ' + (e1 && e1.message || e1); return vent(1500).then(function () { return hentEnerginet(o); }); })
         .catch(function (e2) { sidsteFejl = 'Energinet: ' + (e2 && e2.message || e2); return hentReserve(o); })
-        .then(function (res) { gem(o, res); vis(res); })
+        .then(function (res) { if (!res.gammel) gem(o, res); vis(res); })
         .catch(function (e3) { sidsteFejl += ' | Reserve: ' + (e3 && e3.message || e3); if (!kopi) fejl(); });
     }
     $$('.dagvalg button').forEach(function (b) { b.addEventListener('click', function () { if (b.disabled) return; visDag = b.dataset.d; if (sidste) vis(sidste); }); });

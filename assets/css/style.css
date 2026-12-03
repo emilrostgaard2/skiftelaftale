@@ -1357,3 +1357,11 @@ a{color:var(--v2-dyb)}
 .top .logo{min-height:44px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .opsig-links{background:var(--bund);border-radius:8px;padding:12px 16px}
+
+/* v29: prisen over søjlerne må ikke blive skåret af */
+.graf{padding-top:46px;height:258px}
+.graf.mini{padding-top:40px;height:180px}
+.graf .s:nth-child(-n+2):hover::after,.graf .s:nth-child(-n+2):focus::after{left:0;transform:none}
+.graf .s:nth-last-child(-n+2):hover::after,.graf .s:nth-last-child(-n+2):focus::after{left:auto;right:0;transform:none}
+.graf .s:hover{filter:brightness(.88)}
+.pris-note{margin:0 0 12px;padding:10px 14px;border-radius:8px;background:#FFF4D1;border:1px solid #F0C24B;color:#4A3A00;font-size:.95rem}
