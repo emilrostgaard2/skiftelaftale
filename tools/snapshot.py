@@ -18,6 +18,7 @@ TZ = ZoneInfo("Europe/Copenhagen")
 OMR = "DK1"
 
 def ore(x): return f"{x:.1f}".replace(".", ",")
+def krf(x): return f"{x / 100:.2f}".replace(".", ",")
 def kr2(x): return f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") + " kr."
 def pad(n): return f"{n:02d}"
 
@@ -46,7 +47,7 @@ def hent(start, slut, omr=None):
     return _hent_json("https://api.energidataservice.dk/dataset/DayAheadPrices?" + q)
 
 def timer(records, omr=None):
-    """Kvarterspriser -> timegennemsnit i øre/kWh inkl. moms. Nøgle: (dato, time)."""
+    """Kvarterspriser -> timegennemsnit i kr./kWh inkl. moms. Nøgle: (dato, time)."""
     m = {}
     for x in records:
         if x.get("PriceArea") not in (None, omr or OMR): continue
@@ -120,12 +121,12 @@ def main():
         nu_v = dict(dag).get(nu.hour, v[0]) if start == "idag" else snit
         tmin = dag[v.index(lo)][0]; tmax = dag[v.index(hi)][0]
         dagnavn = "i dag" if start == "idag" else "i morgen"
-        for k, val in {"pris-nu": ore(nu_v), "pris-snit": ore(snit), "pris-min": ore(lo), "pris-max": ore(hi),
+        for k, val in {"pris-nu": krf(nu_v), "pris-snit": krf(snit), "pris-min": krf(lo), "pris-max": krf(hi),
                        "tid-min": f"kl. {pad(tmin)}–{pad((tmin + 1) % 24)}", "tid-max": f"kl. {pad(tmax)}–{pad((tmax + 1) % 24)}", "hentet": stempel}.items():
             h = saet(h, k, val)
         if har_im:
             im_v = [x for _, x in dage["imorgen"]]
-            h = saet(h, "imorgen", f"I morgen ligger gennemsnittet på {ore(sum(im_v) / len(im_v))} øre/kWh inkl. moms.")
+            h = saet(h, "imorgen", f"I morgen ligger gennemsnittet på {krf(sum(im_v) / len(im_v))} kr./kWh inkl. moms.")
         else:
             h = saet(h, "imorgen", "Morgendagens priser offentliggøres normalt omkring kl. 13.")
         if dag_tekst and 'data-snap="dag-tekst"' in h:
@@ -138,14 +139,14 @@ def main():
         h = saet(h, "snap-tekst", f"Tallene er et øjebliksbillede for Vestdanmark (DK1) {dagnavn} fra {stempel} og opdateres live, når siden åbnes.", attr="data-snap")
         # graf (kun hvis den er synlig)
         if re.search(r'<div id="graf" class="graf"', h):
-            bars = "".join(f'<div class="s {niveau(x, lo, hi)}" style="height:{max(3, (x - min(lo, 0)) / ((max(hi, 1) - min(lo, 0)) or 1) * 100):.1f}%" data-t="kl. {pad(t)}: {ore(x)} øre"></div>' for t, x in dag)
+            bars = "".join(f'<div class="s {niveau(x, lo, hi)}" style="height:{max(3, (x - min(lo, 0)) / ((max(hi, 1) - min(lo, 0)) or 1) * 100):.1f}%" data-t="kl. {pad(t)}: {krf(x)} kr."></div>' for t, x in dag)
             h = saet(h, "graf", bars)
         # tabel time for time
         if 'id="timetabel"' in h:
             rk = []
             for t, x in dag:
                 d = x - snit; nv = niveau(x, lo, hi); m = {"lav": ("gron", "Billig"), "hoj": ("rod", "Dyr"), "": ("", "Middel")}[nv]
-                rk.append(f'<tr><th scope="row" data-label="Time">kl. {pad(t)}–{pad((t + 1) % 24)}</th><td class="tal" data-label="Spotpris inkl. moms"><b>{ore(x)} øre</b></td><td class="tal" data-label="Mod døgnets snit">{"+" if d >= 0 else "−"}{ore(abs(d))} øre</td><td data-label="Niveau"><span class="maerke {m[0]}">{m[1]}</span></td></tr>')
+                rk.append(f'<tr><th scope="row" data-label="Time">kl. {pad(t)}–{pad((t + 1) % 24)}</th><td class="tal" data-label="Spotpris inkl. moms"><b>{krf(x)} kr.</b></td><td class="tal" data-label="Mod døgnets snit">{"+" if d >= 0 else "−"}{krf(abs(d))} kr.</td><td data-label="Niveau"><span class="maerke {m[0]}">{m[1]}</span></td></tr>')
             h = saet(h, "timetabel", "".join(rk))
             h = saet(h, "tt-cap", f"Spotpris time for time {dagnavn}, Vestdanmark (DK1)")
         # billigste sammenhængende timer
@@ -153,7 +154,7 @@ def main():
             li = []
             for n_, navn in [(2, "Vask eller opvask (2 timer)"), (4, "Tørretumbler + vask (4 timer)"), (6, "Opladning af elbil (6 timer)")]:
                 b = min(((sum(v[i:i + n_]), i) for i in range(len(v) - n_ + 1)), default=None)
-                if b: li.append(f'<li><span>{navn}</span><b class="tal">kl. {pad(dag[b[1]][0])}–{pad((dag[b[1] + n_ - 1][0] + 1) % 24)}</b><small>snit {ore(b[0] / n_)} øre/kWh</small></li>')
+                if b: li.append(f'<li><span>{navn}</span><b class="tal">kl. {pad(dag[b[1]][0])}–{pad((dag[b[1] + n_ - 1][0] + 1) % 24)}</b><small>snit {krf(b[0] / n_)} kr./kWh</small></li>')
             h = saet(h, "vinduer", "".join(li))
         if 'id="eksempler"' in h:
             h = saet(h, "eksempler", "".join(f'<li><span>{t}</span><b class="tal">{kr2(k * snit / 100)}</b><small>billigst {dagnavn}: {kr2(k * lo / 100)}</small></li>' for t, k in [("En vask (0,8 kWh)", .8), ("En opvask (1 kWh)", 1), ("En tur i tørretumbleren (2 kWh)", 2), ("Opladning af elbil (40 kWh)", 40)]))
@@ -170,7 +171,7 @@ def main():
             for (d, t), x in T30.items(): tS[t].append(x)
             tS = {t: sum(a) / len(a) for t, a in tS.items() if a}
             alle = list(T30.values()); bi = min(tS, key=tS.get); dy = max(tS, key=tS.get)
-            h = saet(h, "s-snit", ore(sum(alle) / len(alle))); h = saet(h, "s-neg", str(sum(1 for x in alle if x < 0)))
+            h = saet(h, "s-snit", krf(sum(alle) / len(alle))); h = saet(h, "s-neg", str(sum(1 for x in alle if x < 0)))
             h = saet(h, "s-billig", f"kl. {pad(bi)}–{pad((bi + 1) % 24)}"); h = saet(h, "s-dyr", f"kl. {pad(dy)}–{pad((dy + 1) % 24)}")
             uS = {}
             for (d, tm), x in T30.items():
@@ -178,7 +179,7 @@ def main():
             uS = [sum(uS[i]) / len(uS[i]) if uS.get(i) else 0 for i in range(7)]
             def soejler(v, navne):
                 top = max(v + [1]); lo2, hi2 = min(v), max(v)
-                return "".join(f'<div class="s {niveau(x, lo2, hi2)}" style="height:{max(4, x / top * 100):.1f}%" data-t="{navne(i)}: {ore(x)} øre"></div>' for i, x in enumerate(v))
+                return "".join(f'<div class="s {niveau(x, lo2, hi2)}" style="height:{max(4, x / top * 100):.1f}%" data-t="{navne(i)}: {krf(x)} kr."></div>' for i, x in enumerate(v))
             h = saet(h, "s-timer", soejler([tS.get(i, 0) for i in range(24)], lambda i: f"kl. {pad(i)}"))
             h = saet(h, "s-uge", soejler(uS, lambda i: ["mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"][i]))
             h = saet(h, "s-tekst", f"De seneste 30 dage i Vestdanmark: i gennemsnit var strømmen billigst kl. {pad(bi)}–{pad((bi + 1) % 24)} og dyrest kl. {pad(dy)}–{pad((dy + 1) % 24)}. Spotpris inkl. moms. Kilde: Energi Data Service (Energinet).")
@@ -188,7 +189,7 @@ def main():
     if os.path.exists(lf):
         v = [x for _, x in dage["idag"]]
         t = open(lf, encoding="utf-8").read()
-        t = re.sub(r"<!--SNAPSHOT-->.*?<!--/SNAPSHOT-->", f"<!--SNAPSHOT-->Spotpris Vestdanmark (DK1) {idag.isoformat()}: gennemsnit {ore(sum(v) / len(v))} øre/kWh inkl. moms, laveste {ore(min(v))} øre, højeste {ore(max(v))} øre. Kilde: Energi Data Service (Energinet).<!--/SNAPSHOT-->", t, flags=re.S)
+        t = re.sub(r"<!--SNAPSHOT-->.*?<!--/SNAPSHOT-->", f"<!--SNAPSHOT-->Spotpris Vestdanmark (DK1) {idag.isoformat()}: gennemsnit {krf(sum(v) / len(v))} kr./kWh inkl. moms, laveste {krf(min(v))} kr., højeste {krf(max(v))} kr.. Kilde: Energi Data Service (Energinet).<!--/SNAPSHOT-->", t, flags=re.S)
         open(lf, "w", encoding="utf-8").write(t)
     # sitemap: elpris-siderne har nye tal i dag
     sf = os.path.join(ROD, "sitemap.xml")

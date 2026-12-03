@@ -4,6 +4,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var kr = function (n) { return Math.round(n).toLocaleString('da-DK') + ' kr.'; };
+  var krf = function (n) { return (Math.round(n) / 100).toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   var ore = function (n) { return (Math.round(n * 10) / 10).toLocaleString('da-DK', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
 
   var fmt = function (n, d) { return Number.isInteger(n) ? String(n) : n.toLocaleString('da-DK', { minimumFractionDigits: d, maximumFractionDigits: d }); };
@@ -334,8 +335,8 @@
       var nuT = dag.filter(function (x) { return x.t.getHours() === nu.getHours(); })[0] || dag[0];
       var minT = dag[v.indexOf(min)], maxT = dag[v.indexOf(max)];
       var saet = function (id, val) { var e = $(id); if (e) e.textContent = val; };
-      saet('#pris-nu', ore(nuT.ore)); saet('#pris-snit', ore(snit));
-      saet('#pris-min', ore(min)); saet('#pris-max', ore(max));
+      saet('#pris-nu', krf(nuT.ore)); saet('#pris-snit', krf(snit));
+      saet('#pris-min', krf(min)); saet('#pris-max', krf(max));
       saet('#tid-min', 'kl. ' + pad(minT.t.getHours()) + '–' + pad((minT.t.getHours() + 1) % 24));
       saet('#tid-max', 'kl. ' + pad(maxT.t.getHours()) + '–' + pad((maxT.t.getHours() + 1) % 24));
       var graf = $('#graf');
@@ -346,14 +347,14 @@
           var h = Math.max(3, (x.ore - bund) / span * 100);
           var kl = x.ore <= lavG ? ' lav' : (x.ore >= hojG ? ' hoj' : '');
           if (erIdag && !res.gammel && x.t.getHours() === nu.getHours()) kl += ' nu';
-          return '<div class="s' + kl + '" tabindex="0" style="height:' + h.toFixed(1) + '%;animation-delay:' + (i * 18) + 'ms" data-t="kl. ' + pad(x.t.getHours()) + ': ' + ore(x.ore) + ' øre"></div>';
+          return '<div class="s' + kl + '" tabindex="0" style="height:' + h.toFixed(1) + '%;animation-delay:' + (i * 18) + 'ms" data-t="kl. ' + pad(x.t.getHours()) + ': ' + krf(x.ore) + ' kr."></div>';
         }).join('');
-        graf.setAttribute('aria-label', 'Spotpris time for time i dag i ' + omr + '. Lavest ' + ore(min) + ' øre, højest ' + ore(max) + ' øre pr. kWh inkl. moms.');
+        graf.setAttribute('aria-label', 'Spotpris time for time i dag i ' + omr + '. Lavest ' + krf(min) + ' kr., højest ' + krf(max) + ' kr. pr. kWh inkl. moms.');
       }
       var imorgen = timer.filter(function (x) { return dagStr(x.t) > idag; });
       var im = $('#imorgen');
       if (im) im.textContent = imorgen.length >= 20
-        ? 'I morgen ligger gennemsnittet på ' + ore(imorgen.reduce(function (a, b) { return a + b.ore; }, 0) / imorgen.length) + ' øre/kWh inkl. moms.'
+        ? 'I morgen ligger gennemsnittet på ' + krf(imorgen.reduce(function (a, b) { return a + b.ore; }, 0) / imorgen.length) + ' kr./kWh inkl. moms.'
         : 'Morgendagens priser offentliggøres normalt omkring kl. 13.';
       // Tabel time for time
       var tb = $('#timetabel');
@@ -363,7 +364,7 @@
           var d = x.ore - snit, niv = x.ore <= min + (max - min) * 0.33 ? ['gron', 'Billig'] : (x.ore >= min + (max - min) * 0.72 ? ['rod', 'Dyr'] : ['', 'Middel']);
           var erNu = erIdag && x.t.getHours() === nu.getHours();
           return '<tr' + (erNu ? ' class="vinder"' : '') + '><th scope="row" data-label="Time">kl. ' + pad(x.t.getHours()) + '–' + pad((x.t.getHours() + 1) % 24) + (erNu ? ' <span class="maerke gul">Nu</span>' : '') + '</th>' +
-            '<td class="tal" data-label="Spotpris inkl. moms"><b>' + ore(x.ore) + ' øre</b></td><td class="tal" data-label="Mod døgnets snit">' + (d >= 0 ? '+' : '−') + ore(Math.abs(d)) + ' øre</td>' +
+            '<td class="tal" data-label="Spotpris inkl. moms"><b>' + krf(x.ore) + ' kr.</b></td><td class="tal" data-label="Mod døgnets snit">' + (d >= 0 ? '+' : '−') + krf(Math.abs(d)) + ' kr.</td>' +
             '<td data-label="Niveau"><span class="maerke ' + niv[0] + '">' + niv[1] + '</span></td></tr>';
         }).join('');
       }
@@ -375,7 +376,7 @@
         vu.innerHTML = [[2, 'Vask eller opvask (2 timer)'], [4, 'Tørretumbler + vask (4 timer)'], [6, 'Opladning af elbil (6 timer)']].map(function (v) {
           var b = bedst(v[0]); if (!b) return '<li><span>' + v[1] + '</span><b>Vent på morgendagens priser (ca. kl. 13)</b></li>';
           var st = fra[b.i].t.getHours(), sl = (fra[b.i + v[0] - 1].t.getHours() + 1) % 24;
-          return '<li><span>' + v[1] + '</span><b class="tal">' + (erIdag && dagStr(fra[b.i].t) > idag ? 'i morgen ' : '') + 'kl. ' + pad(st) + '–' + pad(sl) + '</b><small>snit ' + ore(b.sum / v[0]) + ' øre/kWh</small></li>';
+          return '<li><span>' + v[1] + '</span><b class="tal">' + (erIdag && dagStr(fra[b.i].t) > idag ? 'i morgen ' : '') + 'kl. ' + pad(st) + '–' + pad(sl) + '</b><small>snit ' + krf(b.sum / v[0]) + ' kr./kWh</small></li>';
         }).join('');
       }
       var ek = $('#eksempler');
@@ -450,12 +451,12 @@
         var neg = Object.keys(timer).filter(function (k) { return timer[k][0] / timer[k][1] < 0; }).length;
         var mi = tS.indexOf(Math.min.apply(0, tS)), ma = tS.indexOf(Math.max.apply(0, tS));
         var saet2 = function (id, v) { var el = $(id); if (el) el.textContent = v; };
-        saet2('#s-snit', ore(sum / rk.length)); saet2('#s-billig', 'kl. ' + p2(mi) + '–' + p2((mi + 1) % 24)); saet2('#s-dyr', 'kl. ' + p2(ma) + '–' + p2((ma + 1) % 24)); saet2('#s-neg', neg);
+        saet2('#s-snit', krf(sum / rk.length)); saet2('#s-billig', 'kl. ' + p2(mi) + '–' + p2((mi + 1) % 24)); saet2('#s-dyr', 'kl. ' + p2(ma) + '–' + p2((ma + 1) % 24)); saet2('#s-neg', neg);
         var tegn = function (id, v, navne) { var top = Math.max.apply(0, v.concat([1])), lo = Math.min.apply(0, v), hi = Math.max.apply(0, v);
-          $(id).innerHTML = v.map(function (x, i) { var kl = x <= lo + (hi - lo) * 0.33 ? ' lav' : (x >= lo + (hi - lo) * 0.72 ? ' hoj' : ''); return '<div class="s' + kl + '" tabindex="0" style="height:' + Math.max(4, x / top * 100).toFixed(1) + '%;animation-delay:' + i * 15 + 'ms" data-t="' + navne(i) + ': ' + ore(x) + ' øre"></div>'; }).join(''); };
+          $(id).innerHTML = v.map(function (x, i) { var kl = x <= lo + (hi - lo) * 0.33 ? ' lav' : (x >= lo + (hi - lo) * 0.72 ? ' hoj' : ''); return '<div class="s' + kl + '" tabindex="0" style="height:' + Math.max(4, x / top * 100).toFixed(1) + '%;animation-delay:' + i * 15 + 'ms" data-t="' + navne(i) + ': ' + krf(x) + ' kr."></div>'; }).join(''); };
         tegn('#s-timer', tS, function (i) { return 'kl. ' + p2(i); }); tegn('#s-uge', uS, function (i) { return ['mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag', 'søndag'][i]; });
         var dage = ['mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag', 'søndag'], bu = uS.indexOf(Math.min.apply(0, uS));
-        saet2('#s-tekst', 'De seneste 30 dage i ' + (o === 'DK1' ? 'Vestdanmark' : 'Østdanmark') + ': i gennemsnit var strømmen billigst kl. ' + p2(mi) + '–' + p2((mi + 1) % 24) + ' (' + ore(tS[mi]) + ' øre) og dyrest kl. ' + p2(ma) + '–' + p2((ma + 1) % 24) + ' (' + ore(tS[ma]) + ' øre). Billigste ugedag var ' + dage[bu] + '. Spotpris inkl. moms. Kilde: Energi Data Service (Energinet).');
+        saet2('#s-tekst', 'De seneste 30 dage i ' + (o === 'DK1' ? 'Vestdanmark' : 'Østdanmark') + ': i gennemsnit var strømmen billigst kl. ' + p2(mi) + '–' + p2((mi + 1) % 24) + ' (' + krf(tS[mi]) + ' kr.) og dyrest kl. ' + p2(ma) + '–' + p2((ma + 1) % 24) + ' (' + krf(tS[ma]) + ' kr.). Billigste ugedag var ' + dage[bu] + '. Spotpris inkl. moms. Kilde: Energi Data Service (Energinet).');
       }).catch(function () {
         hentet = null;
         var harSnap = ($('#s-snit') || {}).textContent && $('#s-snit').textContent.trim() !== '–';
