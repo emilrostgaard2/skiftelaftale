@@ -322,6 +322,26 @@
     function netNu() { if (!NETD) return null; var k = mitNet.net; if (!k || !NETD.net[k] || NETD.net[k].omraade !== omr) k = STDNET[omr]; return NETD.net[k] ? { k: k, n: NETD.net[k], egen: k === mitNet.net } : null; }
     function tillaegTime(n, h) { var st = NETD.stat; return { net: (n.tarif[h] || 0) * 1.25, energinet: (st.system + st.transmission) * 1.25, afgift: st.elafgift * 1.25 }; }
     var netKlar = hentJson('/data/nettariffer.json?d=' + dagStr(new Date())).then(function (d) { if (d && d.net && d.stat) NETD = d; }).catch(function () {});
+    // Teksten "Strømpriser lige nu" øverst: regnes ud i browseren fra de samme tal som grafen, så den altid følger dagen
+    function dagTekst() {
+      var el = document.querySelector('[data-snap="dag-tekst"]'); if (!el) return;
+      var d = new Date(), idag = dagStr(d);
+      Promise.all([hentJson('/data/spot.php?t=' + idag + '-' + pad(d.getHours()) + Math.floor(d.getMinutes() / 10)), netKlar]).then(function (r) {
+        var j = r[0]; if (!NETD || !j) return;
+        var MD = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'];
+        var dagPris = function (o) {
+          var n = NETD.net[STDNET[o]], sum = {}, ant = {};
+          (j[o] || []).forEach(function (x) { var t = new Date(x[0]); if (isNaN(t) || dagStr(t) !== idag || !isFinite(x[1])) return; var h = t.getHours(); sum[h] = (sum[h] || 0) + x[1]; ant[h] = (ant[h] || 0) + 1; });
+          return Object.keys(sum).map(function (h) { h = +h; var e = tillaegTime(n, h); return { h: h, ore: sum[h] / ant[h] * 125 + e.net + e.energinet + e.afgift }; }).sort(function (a, b) { return a.h - b.h; });
+        };
+        var v = dagPris('DK1'), oe = dagPris('DK2'); if (v.length < 20 || oe.length < 20) return;
+        var snit = function (a) { return a.reduce(function (p, c) { return p + c.ore; }, 0) / a.length; };
+        var lav = v.reduce(function (p, c) { return c.ore < p.ore ? c : p; }), hoj = v.reduce(function (p, c) { return c.ore > p.ore ? c : p; });
+        var kl = function (x) { return 'kl. ' + pad(x.h) + '–' + pad((x.h + 1) % 24); };
+        el.innerHTML = 'I dag, ' + d.getDate() + '. ' + MD[d.getMonth()] + ' ' + d.getFullYear() + ', koster strøm i gennemsnit <b>' + krf(snit(v)) + ' kr. pr. kWh i Vestdanmark</b> og <b>' + krf(snit(oe)) + ' kr. i Østdanmark</b>, alt inkl. I Vestdanmark er strømmen billigst ' + kl(lav) + ' med ' + krf(lav.ore) + ' kr. og dyrest ' + kl(hoj) + ' med ' + krf(hoj.ore) + ' kr. Tallene er spotpris, nettarif hos N1 og Radius, Energinets tariffer, elafgift og moms, men uden dit elselskabs tillæg.';
+      }).catch(function () {});
+    }
+    dagTekst(); setInterval(dagTekst, 600000);
     function hentPN() { return PN ? Promise.resolve(PN) : hentJson('/data/postnr.json').then(function (d) { PN = d; return d; }); }
     function vis(res) {
       sidste = res;
