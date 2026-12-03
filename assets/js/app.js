@@ -278,16 +278,20 @@
     }
     // Reservekilde, hvis Energinet ikke svarer: vores egen daglige kopi af de samme tal fra Energi Data Service.
     // Filen skrives af tools/snapshot.py ved hver udgivelse. Priser i DKK/kWh ekskl. moms.
-    function hentReserve(omraade) {
+    function hentReserve(omraade, direkte) {
       var d = new Date();
-      return hentJson('/data/spotpriser.json?d=' + dagStr(d) + '-' + pad(d.getHours())).then(function (j) {
+      // direkte: frisk fra vores server (gemmes 10 minutter). Ellers filen fra seneste udgivelse.
+      var adr = direkte ? '/data/spot.php?t=' + dagStr(d) + '-' + pad(d.getHours()) + Math.floor(d.getMinutes() / 10)
+                        : '/data/spotpriser.json?d=' + dagStr(d) + '-' + pad(d.getHours());
+      return hentJson(adr).then(function (j) {
         var idag = dagStr(d);
         var rk = ((j && j[omraade]) || []).map(function (x) { return { t: new Date(x[0]), kr: x[1] }; })
           .filter(function (x) { return !isNaN(x.t) && isFinite(x.kr); });
         if (!rk.length) throw new Error('Tom kopi');
-        var kilde = 'Energi Data Service (Energinet), vores kopi fra ' + (j.hentet || 'i dag');
+        var kilde = direkte ? 'Energi Data Service (Energinet), hentet ' + (j.hentet || 'i dag') : 'Energi Data Service (Energinet), vores kopi fra ' + (j.hentet || 'i dag');
         var nye = rk.filter(function (x) { return dagStr(x.t) >= idag; });
         if (nye.some(function (x) { return dagStr(x.t) === idag; })) return { kilde: kilde, raekker: nye };
+        if (direkte) throw new Error('Ingen priser for i dag');
         // Kopien har ikke dagens tal: vis den seneste dag, vi har, og sig det tydeligt
         var sidsteDag = rk.map(function (x) { return dagStr(x.t); }).sort().pop();
         return { kilde: kilde, raekker: rk.filter(function (x) { return dagStr(x.t) === sidsteDag; }), gammel: sidsteDag };
@@ -404,9 +408,9 @@
       $$('.omraade:not(.dagvalg) button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.o === omr ? 'true' : 'false'); });
       var o = omr, kopi = laes(o);
       if (kopi) { try { vis(kopi); } catch (e) {} }
-      hentEnerginet(o)
-        .catch(function (e1) { sidsteFejl = 'Energinet: ' + (e1 && e1.message || e1); return vent(1500).then(function () { return hentEnerginet(o); }); })
-        .catch(function (e2) { sidsteFejl = 'Energinet: ' + (e2 && e2.message || e2); return hentReserve(o); })
+      hentReserve(o, true)
+        .catch(function (e1) { sidsteFejl = 'Server: ' + (e1 && e1.message || e1); return hentEnerginet(o); })
+        .catch(function (e2) { sidsteFejl += ' | Energinet: ' + (e2 && e2.message || e2); return hentReserve(o); })
         .then(function (res) { if (!res.gammel) gem(o, res); vis(res); })
         .catch(function (e3) { sidsteFejl += ' | Reserve: ' + (e3 && e3.message || e3); if (!kopi) fejl(); });
     }
