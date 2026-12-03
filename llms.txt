@@ -11,7 +11,7 @@
 
 ## Vigtigste sider
 
-- [Billigste elselskab (november 2026)](https://skiftelaftale.dk/billigste-elselskab/): fuld prisliste ved 2.000, 4.000 og 8.000 kWh
+- [Billigste elselskab](https://skiftelaftale.dk/billigste-elselskab/): fuld prisliste ved 2.000, 4.000 og 8.000 kWh
 - [Bedste elselskab](https://skiftelaftale.dk/bedste-elselskab/): samlet score for pris, tilfredshed og vilkår
 - [Elselskaber i Danmark](https://skiftelaftale.dk/elselskaber/): oversigt og anmeldelser af alle 21 selskaber
 - [Elpriser i dag](https://skiftelaftale.dk/elpriser/) og [i morgen](https://skiftelaftale.dk/elpriser/i-morgen/): spotpris time for time fra Energi Data Service
