@@ -239,7 +239,8 @@
       var v = gsel.value; $('#g-andet').hidden = v !== 'andet';
       if (v && v !== 'andet') { gSlug = v; visStep(2, true); }
     });
-    var fra = (location.search.match(/[?&]fra=([a-z0-9-]+)/) || [])[1];
+    var fra = (location.search.match(/[?&]fra=([a-z0-9-]+)/) || location.hash.match(/^#fra-([a-z0-9-]+)/) || [])[1];
+    if (/^#fra-/.test(location.hash)) { var sb0 = document.getElementById('sparberegner'); if (sb0) setTimeout(function () { sb0.scrollIntoView(); }, 0); }
     if (fra && data.some(function (x) { return x.slug === fra; })) { gSlug = fra; if (mit && mit.kwh) gKwh = mit.kwh; visStep(2, false); }
     else if (mit && mit.gdone && mit.kwh) { gSlug = mit.gslug === undefined ? '' : mit.gslug; if (gSlug && gSlug !== 'andet' && !data.some(function (x) { return x.slug === gSlug; })) gSlug = ''; if (gSlug === 'andet') gSlug = ''; gKwh = mit.kwh; regn(); visStep(3, false); }
     else visStep(1, false);

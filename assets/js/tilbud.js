@@ -35,6 +35,6 @@
   var skjul = function () { lukket = true; f.classList.remove('vis'); document.body.classList.remove('tb-aaben'); try { sessionStorage.setItem('tb-luk', '1'); } catch (e) {} setTimeout(function () { f.remove(); }, 300); };
   f.querySelector('.tb-luk').addEventListener('click', skjul);
   f.querySelector('.tb-kn').addEventListener('click', function () { setTimeout(skjul, 400); });
-  window.addEventListener('scroll', function () { if (window.scrollY > 600) vis(); }, { passive: true });
-  setTimeout(vis, 15000);
+  var andel = /\/(opsig|blog|guides|elforbrug|elafgift|nettarif)\//.test(sti) ? 0.6 : 0.4;
+  window.addEventListener('scroll', function () { var max = document.documentElement.scrollHeight - innerHeight; if (max > 0 && window.scrollY / max > andel) vis(); }, { passive: true });
 })();

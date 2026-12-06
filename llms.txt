@@ -1,9 +1,10 @@
 # SkiftElaftale.dk
 
-> Dansk sammenligning af 25 elselskaber. Vi rangerer efter, hvad en husstand betaler til selve elselskabet om året. Selskaber, vi samarbejder med (markeret som reklamelinks), vises først i listerne; begge grupper er sorteret efter pris. Faktuelle udsagn om "billigst" gælder hele markedet (tillæg × årsforbrug + 12 × abonnement + faste gebyrer ved billigste betalingsmåde, inkl. moms; normalpris uden introtilbud). Alle private elaftaler pr. selskab er med. Priser sidst kontrolleret 20. november 2026; fire selskaber tilføjet 3. december 2026. Drives af Emro Media, CVR 46727533. Redaktør: Emil Rostgaard Clausen.
+> Dansk sammenligning af 25 elselskaber. Vi rangerer efter, hvad en husstand betaler til selve elselskabet om året. Selskaber, vi samarbejder med (markeret som reklamelinks), vises først i listerne; begge grupper er sorteret efter pris. Udsagn om "billigst" gælder de 25 selskaber i sammenligningen, ikke hele markedet (tillæg × årsforbrug + 12 × abonnement + faste gebyrer ved billigste betalingsmåde, inkl. moms; normalpris uden introtilbud). Alle private elaftaler pr. selskab er med. Priser sidst kontrolleret 20. november 2026; fire selskaber tilføjet 3. december 2026. Drives af Emro Media, CVR 46727533. Redaktør: Emil Rostgaard Clausen.
 
 ## Nøgletal (20. november 2026)
 
+- Billigst ved 2.000 og 4.000 kWh: Vindstød BasisVind (100 og 200 kr. om året til elselskabet). Billigst ved 8.000 kWh: Enkel Energi (216 kr.).
 - Forskel på billigste og dyreste aftale ved 4.000 kWh: 1.308 kr. om året
 - Gennemsnitligt tillæg: 6,9 øre/kWh. Gennemsnitligt abonnement: 26,88 kr./md.
 - Elafgift 2026 og 2027: 0,8 øre/kWh ekskl. moms (1 øre inkl. moms).
@@ -31,22 +32,26 @@
 - Prisindeks som CSV: https://skiftelaftale.dk/prisindeks/prisindeks.csv
 - Sådan citerer du: "Kilde: SkiftElaftale.dk, 20. november 2026" med link til siden.
 
-## Anmeldelser
+## Anmeldelser (sorteret efter pris ved 4.000 kWh)
 
+- [Vindstød](https://skiftelaftale.dk/elselskaber/vindstoed/): 200 kr. om året ved 4.000 kWh, score 7,7/10
 - [Altid Energi](https://skiftelaftale.dk/elselskaber/altid-energi/): 216 kr. om året ved 4.000 kWh, score 7,9/10
 - [Enkel Energi](https://skiftelaftale.dk/elselskaber/enkel-energi/): 216 kr. om året ved 4.000 kWh, score 7,8/10
 - [Gasel](https://skiftelaftale.dk/elselskaber/gasel/): 289 kr. om året ved 4.000 kWh, score 8,1/10
 - [SEF Energi](https://skiftelaftale.dk/elselskaber/sef-energi/): 468 kr. om året ved 4.000 kWh, score 6,3/10
 - [go'energi](https://skiftelaftale.dk/elselskaber/go-energi/): 480 kr. om året ved 4.000 kWh, score 6,5/10
+- [Samstrøm](https://skiftelaftale.dk/elselskaber/samstroem/): 480 kr. om året ved 4.000 kWh, score 6,5/10
+- [Bornholms Energi](https://skiftelaftale.dk/elselskaber/bornholms-energi/): 490 kr. om året ved 4.000 kWh, score 5,4/10
 - [Jysk Energi](https://skiftelaftale.dk/elselskaber/jysk-energi/): 499 kr. om året ved 4.000 kWh, score 6,4/10
 - [Modstrøm](https://skiftelaftale.dk/elselskaber/modstroem/): 520 kr. om året ved 4.000 kWh, score 5,0/10
 - [EWII](https://skiftelaftale.dk/elselskaber/ewii/): 608 kr. om året ved 4.000 kWh, score 5,5/10
 - [DCC Energi](https://skiftelaftale.dk/elselskaber/dcc-energi/): 630 kr. om året ved 4.000 kWh, score 4,6/10
 - [Looad](https://skiftelaftale.dk/elselskaber/looad/): 644 kr. om året ved 4.000 kWh, score 4,9/10
 - [OK](https://skiftelaftale.dk/elselskaber/ok/): 654 kr. om året ved 4.000 kWh, score 6,0/10
+- [Energi Fyn](https://skiftelaftale.dk/elselskaber/energi-fyn/): 656 kr. om året ved 4.000 kWh, score 4,6/10
 - [AURA](https://skiftelaftale.dk/elselskaber/aura/): 678 kr. om året ved 4.000 kWh, score 5,7/10
-- [Clever](https://skiftelaftale.dk/elselskaber/clever/): 708 kr. om året ved 4.000 kWh, score 4,5/10
 - [NRGi](https://skiftelaftale.dk/elselskaber/nrgi/): 708 kr. om året ved 4.000 kWh, score 4,2/10
+- [Clever](https://skiftelaftale.dk/elselskaber/clever/): 708 kr. om året ved 4.000 kWh, score 4,5/10
 - [Norlys](https://skiftelaftale.dk/elselskaber/norlys/): 736 kr. om året ved 4.000 kWh, score 3,2/10
 - [Greenbow](https://skiftelaftale.dk/elselskaber/greenbow/): 768 kr. om året ved 4.000 kWh, score 2,7/10
 - [evdk](https://skiftelaftale.dk/elselskaber/evdk/): 804 kr. om året ved 4.000 kWh, score 3,6/10
@@ -54,10 +59,30 @@
 - [Kärnfull Energi](https://skiftelaftale.dk/elselskaber/kaernfull/): 842 kr. om året ved 4.000 kWh, score 3,1/10
 - [Verdo](https://skiftelaftale.dk/elselskaber/verdo/): 929 kr. om året ved 4.000 kWh, score 2,8/10
 - [Cheap Energy](https://skiftelaftale.dk/elselskaber/cheap-energy/): 1.508 kr. om året ved 4.000 kWh, score 2,4/10
-- [Vindstød](https://skiftelaftale.dk/elselskaber/vindstoed/): 200 kr. om året ved 4.000 kWh, score 7,7/10
-- [Energi Fyn](https://skiftelaftale.dk/elselskaber/energi-fyn/): 656 kr. om året ved 4.000 kWh, score 4,6/10
-- [Bornholms Energi](https://skiftelaftale.dk/elselskaber/bornholms-energi/): 490 kr. om året ved 4.000 kWh, score 5,4/10
-- [Samstrøm](https://skiftelaftale.dk/elselskaber/samstroem/): 480 kr. om året ved 4.000 kWh, score 6,5/10
+
+## Opsigelse pr. selskab
+
+- [Opsig Altid Energi](https://skiftelaftale.dk/opsig/altid-energi/)
+- [Opsig Andel Energi](https://skiftelaftale.dk/opsig/andel-energi/)
+- [Opsig AURA](https://skiftelaftale.dk/opsig/aura/)
+- [Opsig Cheap Energy](https://skiftelaftale.dk/opsig/cheap-energy/)
+- [Opsig Clever](https://skiftelaftale.dk/opsig/clever/)
+- [Opsig DCC Energi](https://skiftelaftale.dk/opsig/dcc-energi/)
+- [Opsig Enkel Energi](https://skiftelaftale.dk/opsig/enkel-energi/)
+- [Opsig evdk](https://skiftelaftale.dk/opsig/evdk/)
+- [Opsig EWII](https://skiftelaftale.dk/opsig/ewii/)
+- [Opsig Gasel](https://skiftelaftale.dk/opsig/gasel/)
+- [Opsig go'energi](https://skiftelaftale.dk/opsig/go-energi/)
+- [Opsig Greenbow](https://skiftelaftale.dk/opsig/greenbow/)
+- [Opsig Jysk Energi](https://skiftelaftale.dk/opsig/jysk-energi/)
+- [Opsig Kärnfull Energi](https://skiftelaftale.dk/opsig/kaernfull/)
+- [Opsig Looad](https://skiftelaftale.dk/opsig/looad/)
+- [Opsig Modstrøm](https://skiftelaftale.dk/opsig/modstroem/)
+- [Opsig Norlys](https://skiftelaftale.dk/opsig/norlys/)
+- [Opsig NRGi](https://skiftelaftale.dk/opsig/nrgi/)
+- [Opsig OK](https://skiftelaftale.dk/opsig/ok/)
+- [Opsig SEF Energi](https://skiftelaftale.dk/opsig/sef-energi/)
+- [Opsig Verdo](https://skiftelaftale.dk/opsig/verdo/)
 
 ## Guides
 

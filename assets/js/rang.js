@@ -25,10 +25,10 @@
         '<div class="hh-cta"><a class="knap hh-kn" href="go/' + s.slug + '/" rel="sponsored nofollow noopener" target="_blank" data-pos="forside-rang" aria-label="Se aftalen hos ' + s.navn + ' (reklamelink)">Se aftale</a><a class="hh-anm" href="elselskaber/' + s.slug + '/">Anmeldelse af ' + s.navn + '</a></div></li>';
     }).join('');
     var alle = S.map(function (s) { return { s: s, b: bedst(s, kwh) }; }).sort(function (a, b) { return a.b.v - b.b.v; })[0], note = document.getElementById('hh-note');
-    if (note) note.innerHTML = alle.s.partner ? '' : 'Billigst i hele markedet ved ' + da(kwh) + ' kWh er <a href="elselskaber/' + alle.s.slug + '/">' + alle.s.navn + '</a> med ' + da(alle.b.v) + ' kr. om året. Vi samarbejder ikke med ' + alle.s.navn + ', så selskabet står ikke på listen her. ';
+    if (note) note.innerHTML = alle.s.partner ? '' : 'Billigst i vores sammenligning ved ' + da(kwh) + ' kWh er <a href="elselskaber/' + alle.s.slug + '/">' + alle.s.navn + '</a> med ' + da(alle.b.v) + ' kr. om året. Vi samarbejder ikke med ' + alle.s.navn + ', så selskabet står ikke på listen her. ';
     var t = document.getElementById('hh-kwh-t'); if (t) t.textContent = 'Priser for ' + navne[kwh] + ' med ' + da(kwh) + ' kWh om året';
   }
   var kn = [].slice.call(document.querySelectorAll('.hh-faner button'));
   kn.forEach(function (b) { b.addEventListener('click', function () { kwh = +b.dataset.kwh; kn.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); tegn(); }); });
-  if (nu) { try { var m = JSON.parse(localStorage.getItem('mit-el')); if (m && m.gslug) nu.value = m.gslug; } catch (e) {} nu.addEventListener('change', tegn); if (nu.value) tegn(); }
+  if (nu) { try { var m = JSON.parse(localStorage.getItem('mit-el')); if (m && m.gslug) nu.value = m.gslug; } catch (e) {} nu.addEventListener('change', tegn); } tegn();
 })();
