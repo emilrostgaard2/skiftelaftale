@@ -137,11 +137,11 @@
   /* ---------- C: Hele elregningen i ranglisten og pristabellerne ---------- */
   var tabeller = $$('table.rang.rt'), hhrk = $('#hh-rk');
   if (tabeller.length || hhrk) {
-    var bar = document.createElement('div'); bar.className = 'hel-bar';
-    bar.innerHTML = '<p class="hel-h"><b>Se hele elregningen</b> <span>Priserne her er kun elselskabets del. Skriv dit postnummer, så lægger vi spotpris, nettarif og afgifter oveni.</span></p>' +
+    var bar = document.createElement(hhrk ? 'details' : 'div'); bar.className = 'hel-bar';
+    bar.innerHTML = (hhrk ? '<summary><b>Se hele elregningen med dit postnummer</b></summary>' : '') + '<p class="hel-h">' + (hhrk ? '' : '<b>Se hele elregningen</b> ') + '<span>Priserne her er kun elselskabets del. Skriv dit postnummer, så lægger vi spotpris, nettarif og afgifter oveni.</span></p>' +
       '<div class="hel-f"><label>Dit postnummer<input type="text" inputmode="numeric" maxlength="4" autocomplete="postal-code" class="hel-pn" placeholder="fx 8000"></label><label>Netselskab<select class="hel-net"><option value="">Vælg netselskab …</option></select></label><button type="button" class="hel-ryd" hidden>Vis kun elselskabets del</button></div><p class="hel-t lille" aria-live="polite"></p>';
     var anker = hhrk ? hhrk : (tabeller[0].closest('.rang-blok') || tabeller[0].closest('.tabel-rul') || tabeller[0]);
-    anker.parentNode.insertBefore(bar, anker);
+    if (hhrk) { anker.parentNode.insertBefore(bar, anker.nextSibling); if (gemt && gemt.net) bar.open = true; } else anker.parentNode.insertBefore(bar, anker);
     var pn = $('.hel-pn', bar), sl = $('.hel-net', bar), tx = $('.hel-t', bar), ryd = $('.hel-ryd', bar), aktiv = false;
     var kwhAf = function (t) { var m = ((t.getAttribute('aria-label') || '') + ' ' + ((t.querySelector && t.querySelector('caption') || {}).textContent || '')).match(/ved ([\d.]+) kWh/); return m ? +m[1].replace(/\./g, '') : 4000; };
     var tegnC = function () {

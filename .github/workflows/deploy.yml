@@ -4,9 +4,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Hver dag kl. 13.30 dansk vintertid (12.30 UTC), når morgendagens elpriser er ude
+  # Fire gange i døgnet (tider i UTC): lige efter midnat dansk tid, så siderne viser den nye dags priser,
+  # tidligt om morgenen som ekstra sikkerhed, og to gange efter kl. 13, når morgendagens priser er ude.
   schedule:
+    - cron: "20 23 * * *"
+    - cron: "40 4 * * *"
     - cron: "30 12 * * *"
+    - cron: "45 14 * * *"
 
 # Kun ét deploy ad gangen, så to pushes ikke uploader oven i hinanden
 concurrency:

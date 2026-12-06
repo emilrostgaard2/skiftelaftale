@@ -1,3 +1,4 @@
+Options -Indexes
 # SkiftElaftale.dk
 ErrorDocument 404 /404.html
 
@@ -16,6 +17,9 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 RedirectMatch 301 ^/billigste-elselskaber/?$ /billigste-elselskab/
+RedirectMatch 301 ^/elselskaber/nordisk-energi/?$ /elselskaber/
+RedirectMatch 301 ^/opsig/nordisk-energi/?$ /opsig/
+RedirectMatch 301 ^/sammenlign/nordisk-energi-vs-altid-energi/?$ /sammenlign/
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
