@@ -1466,3 +1466,6 @@ a.tb-top .tb-v{color:#bfd9cf!important}
 .tb-an,.hh-an,.q1-ann,.q1-np,.maerke{font-size:.8125rem}
 .fod-adr{margin:6px 0 0}
 @media(max-width:640px){.tb-flyd{flex-wrap:nowrap;gap:8px;padding:6px 8px 6px 2px}.tb-tekst small{display:none}.tb-tekst b{font-size:.84rem;line-height:1.25}.tb-logo{display:none}.tb-kn{flex:0 0 auto;margin-left:0;padding:0 14px;min-height:44px}.tb-luk{width:40px;height:44px}}
+
+.mobil-cta.partner span:first-child::after{content:"Reklamelink";display:block}
+.vt-ann{display:block;text-align:center;margin-top:6px;font-size:.8125rem;color:#5d6c68}
