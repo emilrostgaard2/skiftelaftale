@@ -26,6 +26,8 @@
     }).join('');
     var alle = S.map(function (s) { return { s: s, b: bedst(s, kwh) }; }).sort(function (a, b) { return a.b.v - b.b.v; })[0], note = document.getElementById('hh-note');
     if (note) note.innerHTML = alle.s.partner ? '' : 'Billigst i vores sammenligning ved ' + da(kwh) + ' kWh er <a href="elselskaber/' + alle.s.slug + '/">' + alle.s.navn + '</a> med ' + da(alle.b.v) + ' kr. om året. Vi samarbejder ikke med ' + alle.s.navn + ', så selskabet står ikke på listen her. ';
+    var gl = document.getElementById('hh-guide'), gs = { 2000: ['elaftale-lejlighed', 'lejlighed'], 3000: ['elaftale-raekkehus', 'rækkehus'], 4000: ['elaftale-hus', 'hus'], 8000: ['elaftale-familie-elbil', 'familie med hus og elbil'] }[kwh];
+    if (gl && gs) { gl.href = gs[0] + '/'; gl.textContent = 'Læs guiden: bedste elaftale til ' + gs[1] + ' ved ' + da(kwh) + ' kWh'; }
     var t = document.getElementById('hh-kwh-t'); if (t) t.textContent = 'Priser for ' + navne[kwh] + ' med ' + da(kwh) + ' kWh om året';
   }
   var kn = [].slice.call(document.querySelectorAll('.hh-faner button'));

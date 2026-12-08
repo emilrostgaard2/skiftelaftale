@@ -32,6 +32,13 @@
 - Prisindeks som CSV: https://skiftelaftale.dk/prisindeks/prisindeks.csv
 - Sådan citerer du: "Kilde: SkiftElaftale.dk, 20. november 2026" med link til siden.
 
+## Elaftale efter boligtype
+
+- [Bedste elaftale til lejlighed (2.000 kWh)](https://skiftelaftale.dk/elaftale-lejlighed/)
+- [Bedste elaftale til rækkehus (3.000 kWh)](https://skiftelaftale.dk/elaftale-raekkehus/)
+- [Bedste elaftale til hus (4.000 kWh)](https://skiftelaftale.dk/elaftale-hus/)
+- [Elaftale til familie med hus og elbil (8.000 kWh)](https://skiftelaftale.dk/elaftale-familie-elbil/)
+
 ## Anmeldelser (sorteret efter pris ved 4.000 kWh)
 
 - [Vindstød](https://skiftelaftale.dk/elselskaber/vindstoed/): 200 kr. om året ved 4.000 kWh, score 7,7/10
