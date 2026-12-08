@@ -1472,3 +1472,4 @@ a.tb-top .tb-v{color:#bfd9cf!important}
 
 .hh-guide{margin:10px 0 0;font-weight:600}.hh-guide a{display:inline-flex;align-items:center;min-height:44px}
 .hero .plade small,.hero .hero-kort small{color:var(--nat-2)}
+.guide-kort{margin:0 0 32px}.guide-kort .plade{display:block;text-decoration:none;color:inherit;padding:18px 20px}.guide-kort .plade b{display:block;margin-bottom:6px;color:var(--v2,#087a4e)}.guide-kort .plade:hover b{text-decoration:underline}
