@@ -1461,7 +1461,7 @@ a.tb-top .tb-v{color:#bfd9cf!important}
 .opsig-l{display:block;font-weight:400;font-size:.88rem;margin-top:2px}
 
 /* v39: tilgængelighed og kontrast */
-.q1-se,.vt-anm,.t3-anm,.kilde-l,.hh-anm,.opsig-l a{display:inline-flex;align-items:center;min-height:44px}
+.q1-se,.vt-anm,.t3-anm,.kilde-l,.opsig-l a{display:inline-flex;align-items:center;min-height:44px}
 .hel-f input,.hel-f select,.hr-felter input,.hr-felter select,input[type=text],input[type=number],select{font-size:16px;min-height:48px}
 .tb-an,.hh-an,.q1-ann,.q1-np,.maerke{font-size:.8125rem}
 .fod-adr{margin:6px 0 0}
@@ -1473,3 +1473,7 @@ a.tb-top .tb-v{color:#bfd9cf!important}
 .hh-guide{margin:10px 0 0;font-weight:600}.hh-guide a{display:inline-flex;align-items:center;min-height:44px}
 .hero .plade small,.hero .hero-kort small{color:var(--nat-2)}
 .guide-kort{margin:0 0 32px}.guide-kort .plade{display:block;text-decoration:none;color:inherit;padding:18px 20px}.guide-kort .plade b{display:block;margin-bottom:6px;color:var(--v2,#087a4e)}.guide-kort .plade:hover b{text-decoration:underline}
+
+/* v44: anmeldelseslink under knappen i ranglisten */
+.hh-cta{display:flex;flex-direction:column;align-items:center;gap:4px}
+.hh-cta .hh-anm{margin-top:4px;padding:6px 4px;line-height:1.3;text-align:center}
