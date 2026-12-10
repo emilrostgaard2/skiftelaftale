@@ -1,12 +1,12 @@
 # SkiftElaftale.dk
 
-> Dansk sammenligning af 25 elselskaber. Vi rangerer efter, hvad en husstand betaler til selve elselskabet om året. Selskaber, vi samarbejder med (markeret som reklamelinks), vises først i listerne; begge grupper er sorteret efter pris. Udsagn om "billigst" gælder de 25 selskaber i sammenligningen, ikke hele markedet (tillæg × årsforbrug + 12 × abonnement + faste gebyrer ved billigste betalingsmåde, inkl. moms; normalpris uden introtilbud). Alle private elaftaler pr. selskab er med. Priser sidst kontrolleret 20. november 2026; fire selskaber tilføjet 3. december 2026. Drives af Emro Media, CVR 46727533. Redaktør: Emil Rostgaard Clausen.
+> Dansk sammenligning af 26 elselskaber. Vi rangerer efter, hvad en husstand betaler til selve elselskabet om året. Selskaber, vi samarbejder med (markeret som reklamelinks), vises først i listerne; begge grupper er sorteret efter pris. Udsagn om "billigst" gælder de 26 selskaber i sammenligningen, ikke hele markedet (tillæg × årsforbrug + 12 × abonnement + faste gebyrer ved billigste betalingsmåde, inkl. moms; normalpris uden introtilbud). Alle private elaftaler pr. selskab er med. Priser sidst kontrolleret 20. november 2026; fire selskaber tilføjet 3. december 2026. Drives af Emro Media, CVR 46727533. Redaktør: Emil Rostgaard Clausen.
 
 ## Nøgletal (20. november 2026)
 
 - Billigst ved 2.000 og 4.000 kWh: Vindstød BasisVind (100 og 200 kr. om året til elselskabet). Billigst ved 8.000 kWh: Enkel Energi (216 kr.).
 - Forskel på billigste og dyreste aftale ved 4.000 kWh: 1.308 kr. om året
-- Gennemsnitligt tillæg: 6,9 øre/kWh. Gennemsnitligt abonnement: 26,88 kr./md.
+- Gennemsnitligt tillæg: 7,1 øre/kWh. Gennemsnitligt abonnement: 26,42 kr./md. (10. december 2026)
 - Elafgift 2026 og 2027: 0,8 øre/kWh ekskl. moms (1 øre inkl. moms).
 - Mest tilfredse elkunder (EPSI 2026): go'energi (76,9 point), derefter OK (76,4) og SEF Energi.
 
@@ -14,7 +14,7 @@
 
 - [Billigste elselskab](https://skiftelaftale.dk/billigste-elselskab/): fuld prisliste ved 2.000, 4.000 og 8.000 kWh
 - [Bedste elselskab](https://skiftelaftale.dk/bedste-elselskab/): samlet score for pris, tilfredshed og vilkår
-- [Elselskaber i Danmark](https://skiftelaftale.dk/elselskaber/): oversigt og anmeldelser af alle 25 selskaber
+- [Elselskaber i Danmark](https://skiftelaftale.dk/elselskaber/): oversigt og anmeldelser af alle 26 selskaber
 - [Elpriser i dag](https://skiftelaftale.dk/elpriser/) og [i morgen](https://skiftelaftale.dk/elpriser/i-morgen/): spotpris time for time fra Energi Data Service
 - [Prisindeks](https://skiftelaftale.dk/prisindeks/): månedlig tidsserie, CSV, CC BY 4.0
 - [Skift elselskab](https://skiftelaftale.dk/skift-elselskab/): guide i 5 trin
@@ -57,6 +57,7 @@
 - [OK](https://skiftelaftale.dk/elselskaber/ok/): 654 kr. om året ved 4.000 kWh, score 6,0/10
 - [Energi Fyn](https://skiftelaftale.dk/elselskaber/energi-fyn/): 656 kr. om året ved 4.000 kWh, score 4,6/10
 - [AURA](https://skiftelaftale.dk/elselskaber/aura/): 678 kr. om året ved 4.000 kWh, score 5,7/10
+- [SK Energi](https://skiftelaftale.dk/elselskaber/sk-energi/): 680 kr. om året ved 4.000 kWh, score 4,8/10
 - [NRGi](https://skiftelaftale.dk/elselskaber/nrgi/): 708 kr. om året ved 4.000 kWh, score 4,2/10
 - [Clever](https://skiftelaftale.dk/elselskaber/clever/): 708 kr. om året ved 4.000 kWh, score 4,5/10
 - [Norlys](https://skiftelaftale.dk/elselskaber/norlys/): 736 kr. om året ved 4.000 kWh, score 3,2/10
@@ -89,6 +90,7 @@
 - [Opsig NRGi](https://skiftelaftale.dk/opsig/nrgi/)
 - [Opsig OK](https://skiftelaftale.dk/opsig/ok/)
 - [Opsig SEF Energi](https://skiftelaftale.dk/opsig/sef-energi/)
+- [Opsig SK Energi](https://skiftelaftale.dk/opsig/sk-energi/)
 - [Opsig Verdo](https://skiftelaftale.dk/opsig/verdo/)
 
 ## Guides

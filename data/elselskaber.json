@@ -9,6 +9,7 @@
    "slug": "altid-energi",
    "url": "https://skiftelaftale.dk/elselskaber/altid-energi/",
    "hjemmeside": "https://altidenergi.dk",
+   "partner": true,
    "binding_mdr": 0,
    "betaling": "Forud (aconto, månedlig)",
    "gebyr_kr_aar": 0,
@@ -53,6 +54,7 @@
    "slug": "enkel-energi",
    "url": "https://skiftelaftale.dk/elselskaber/enkel-energi/",
    "hjemmeside": "https://enkelenergi.dk",
+   "partner": false,
    "binding_mdr": 0,
    "betaling": "Forud (aconto, kvartalsvis)",
    "gebyr_kr_aar": 0,
@@ -98,6 +100,7 @@
    "slug": "gasel",
    "url": "https://skiftelaftale.dk/elselskaber/gasel/",
    "hjemmeside": "https://gasel.dk",
+   "partner": false,
    "binding_mdr": 0,
    "betaling": "Bagud (faktisk forbrug, månedlig)",
    "gebyr_kr_aar": 48.72,
@@ -121,6 +124,7 @@
    "slug": "modstroem",
    "url": "https://skiftelaftale.dk/elselskaber/modstroem/",
    "hjemmeside": "https://modstroem.dk",
+   "partner": true,
    "binding_mdr": 0,
    "betaling": "Forud (aconto, månedlig)",
    "gebyr_kr_aar": 0,
@@ -137,13 +141,14 @@
      "aarspris_8000": 920
     }
    ],
-   "score": 5.2
+   "score": 5.0
   },
   {
    "navn": "go'energi",
    "slug": "go-energi",
    "url": "https://skiftelaftale.dk/elselskaber/go-energi/",
    "hjemmeside": "https://go-energi.dk",
+   "partner": true,
    "binding_mdr": 0,
    "betaling": "Forud kvartalsvis (go'kvartal) eller bagud månedlig (go'måned)",
    "gebyr_kr_aar": 0,
@@ -193,13 +198,14 @@
      "aarspris_8000": 1348
     }
    ],
-   "score": 6.3
+   "score": 6.5
   },
   {
    "navn": "Jysk Energi",
    "slug": "jysk-energi",
    "url": "https://skiftelaftale.dk/elselskaber/jysk-energi/",
    "hjemmeside": "https://jyskenergi.dk",
+   "partner": true,
    "binding_mdr": 0,
    "betaling": "Kvartal forud med aconto eller måned bagud uden aconto",
    "gebyr_kr_aar": 0,
@@ -234,6 +240,7 @@
    "slug": "aura",
    "url": "https://skiftelaftale.dk/elselskaber/aura/",
    "hjemmeside": "https://aura.dk",
+   "partner": true,
    "binding_mdr": 0,
    "betaling": "Bagud månedlig eller forud kvartalsvis (du vælger)",
    "gebyr_kr_aar": 90,
@@ -272,14 +279,14 @@
      "aarspris_8000": 1930
     }
    ],
-   "score": 5.6,
-   "partner": true
+   "score": 5.7
   },
   {
    "navn": "OK",
    "slug": "ok",
    "url": "https://skiftelaftale.dk/elselskaber/ok/",
    "hjemmeside": "https://www.ok.dk",
+   "partner": true,
    "binding_mdr": 0,
    "betaling": "Bagud (faktisk forbrug, månedlig)",
    "gebyr_kr_aar": 66,
@@ -329,13 +336,14 @@
      "aarspris_8000": 1134
     }
    ],
-   "score": 6.1
+   "score": 6.0
   },
   {
    "navn": "EWII",
    "slug": "ewii",
    "url": "https://skiftelaftale.dk/elselskaber/ewii/",
    "hjemmeside": "https://www.ewii.dk",
+   "partner": true,
    "binding_mdr": 0,
    "betaling": "Bagud (månedlig)",
    "gebyr_kr_aar": 0,
@@ -374,13 +382,14 @@
      "aarspris_8000": 4180
     }
    ],
-   "score": 5.7
+   "score": 5.5
   },
   {
    "navn": "Norlys",
    "slug": "norlys",
    "url": "https://skiftelaftale.dk/elselskaber/norlys/",
    "hjemmeside": "https://norlys.dk",
+   "partner": true,
    "binding_mdr": 0,
    "betaling": "Bagud (månedlig)",
    "gebyr_kr_aar": 0,
@@ -397,13 +406,14 @@
      "aarspris_8000": 1124
     }
    ],
-   "score": 3.0
+   "score": 3.2
   },
   {
    "navn": "Andel Energi",
    "slug": "andel-energi",
    "url": "https://skiftelaftale.dk/elselskaber/andel-energi/",
    "hjemmeside": "https://andelenergi.dk",
+   "partner": false,
    "binding_mdr": 2,
    "betaling": "Bagud (månedlig)",
    "gebyr_kr_aar": 0,
@@ -427,6 +437,7 @@
    "slug": "nrgi",
    "url": "https://skiftelaftale.dk/elselskaber/nrgi/",
    "hjemmeside": "https://nrgi.dk",
+   "partner": false,
    "binding_mdr": 0,
    "betaling": "Bagud (forbrugsafregnet månedligt)",
    "gebyr_kr_aar": 0,
@@ -454,13 +465,14 @@
      "aarspris_8000": 1197
     }
    ],
-   "score": 4.3
+   "score": 4.2
   },
   {
    "navn": "DCC Energi",
    "slug": "dcc-energi",
    "url": "https://skiftelaftale.dk/elselskaber/dcc-energi/",
    "hjemmeside": "https://www.dccenergi.dk",
+   "partner": true,
    "binding_mdr": 0,
    "betaling": "Bagud ifølge produktsiden (handelsbetingelserne nævner aconto forud)",
    "gebyr_kr_aar": 0,
@@ -495,6 +507,7 @@
    "slug": "verdo",
    "url": "https://skiftelaftale.dk/elselskaber/verdo/",
    "hjemmeside": "https://el.verdo.com",
+   "partner": false,
    "binding_mdr": 0,
    "betaling": "Bagud",
    "gebyr_kr_aar": 0,
@@ -511,13 +524,14 @@
      "aarspris_8000": 1510
     }
    ],
-   "score": 2.9
+   "score": 2.8
   },
   {
    "navn": "Clever",
    "slug": "clever",
    "url": "https://skiftelaftale.dk/elselskaber/clever/",
    "hjemmeside": "https://clever.dk",
+   "partner": false,
    "binding_mdr": 0,
    "betaling": "Bagud (ingen aconto)",
    "gebyr_kr_aar": 0,
@@ -541,6 +555,7 @@
    "slug": "kaernfull",
    "url": "https://skiftelaftale.dk/elselskaber/kaernfull/",
    "hjemmeside": "https://karnfull.dk",
+   "partner": false,
    "binding_mdr": 0,
    "betaling": "Forud (aconto)",
    "gebyr_kr_aar": 77.64,
@@ -564,6 +579,7 @@
    "slug": "sef-energi",
    "url": "https://skiftelaftale.dk/elselskaber/sef-energi/",
    "hjemmeside": "https://sefenergi.dk",
+   "partner": false,
    "binding_mdr": 0,
    "betaling": "Forud (aconto, månedlig)",
    "gebyr_kr_aar": 0,
@@ -611,14 +627,14 @@
      "aarspris_8000": 1188
     }
    ],
-   "score": 6.5,
-   "partner": false
+   "score": 6.3
   },
   {
    "navn": "Looad",
    "slug": "looad",
    "url": "https://skiftelaftale.dk/elselskaber/looad/",
    "hjemmeside": "https://looad.dk",
+   "partner": true,
    "binding_mdr": 0,
    "betaling": "Forud (aconto, faktura hver måned)",
    "gebyr_kr_aar": 96,
@@ -642,6 +658,7 @@
    "slug": "evdk",
    "url": "https://skiftelaftale.dk/elselskaber/evdk/",
    "hjemmeside": "https://evdk.dk",
+   "partner": true,
    "binding_mdr": 0,
    "betaling": "Forud (aconto, faktura hver måned)",
    "gebyr_kr_aar": 96,
@@ -665,6 +682,7 @@
    "slug": "cheap-energy",
    "url": "https://skiftelaftale.dk/elselskaber/cheap-energy/",
    "hjemmeside": "https://www.cheapenergy.dk",
+   "partner": true,
    "binding_mdr": 0,
    "betaling": "Bagud ifølge produktsiden (FAQ nævner aconto forud)",
    "gebyr_kr_aar": 0,
@@ -688,6 +706,7 @@
    "slug": "greenbow",
    "url": "https://skiftelaftale.dk/elselskaber/greenbow/",
    "hjemmeside": "https://greenbow.dk",
+   "partner": true,
    "binding_mdr": 6,
    "betaling": "Forud (aconto og abonnement, Betalingsservice)",
    "gebyr_kr_aar": 60,
@@ -749,7 +768,8 @@
      "aarspris_4000": 2428,
      "aarspris_8000": 4388
     }
-   ]
+   ],
+   "score": 7.7
   },
   {
    "navn": "Energi Fyn",
@@ -783,7 +803,8 @@
      "aarspris_4000": 656,
      "aarspris_8000": 1056
     }
-   ]
+   ],
+   "score": 4.6
   },
   {
    "navn": "Bornholms Energi",
@@ -817,7 +838,8 @@
      "aarspris_4000": 640,
      "aarspris_8000": 1040
     }
-   ]
+   ],
+   "score": 5.4
   },
   {
    "navn": "Samstrøm",
@@ -873,7 +895,43 @@
      "aarspris_4000": 600,
      "aarspris_8000": 720
     }
-   ]
+   ],
+   "score": 6.5
+  },
+  {
+   "navn": "SK Energi",
+   "slug": "sk-energi",
+   "url": "https://skiftelaftale.dk/elselskaber/sk-energi/",
+   "hjemmeside": "https://skenergi.dk",
+   "partner": false,
+   "binding_mdr": 0,
+   "betaling": "Bagud månedlig efter forbrug eller forud kvartalsvis med aconto (du vælger)",
+   "gebyr_kr_aar": 0,
+   "aftaler": [
+    {
+     "navn": "Flex el",
+     "tillaeg_oere": 12.5,
+     "abo_kr_md": 15,
+     "trin": null,
+     "gebyr_kr_aar": 0,
+     "gebyr_oere_kwh": 0,
+     "aarspris_2000": 430,
+     "aarspris_4000": 680,
+     "aarspris_8000": 1180
+    },
+    {
+     "navn": "EnergiSK Support",
+     "tillaeg_oere": 12.5,
+     "abo_kr_md": 15,
+     "trin": null,
+     "gebyr_kr_aar": 0,
+     "gebyr_oere_kwh": 0,
+     "aarspris_2000": 430,
+     "aarspris_4000": 680,
+     "aarspris_8000": 1180
+    }
+   ],
+   "score": 4.8
   }
  ]
 }
