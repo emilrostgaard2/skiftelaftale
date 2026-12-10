@@ -1348,3 +1348,6 @@ a.tb-top .tb-v{color:#bfd9cf!important}
 /* v44: anmeldelseslink under knappen i ranglisten */
 .hh-cta{display:flex;flex-direction:column;align-items:center;gap:4px}
 .hh-cta .hh-anm{margin-top:4px;padding:6px 4px;line-height:1.3;text-align:center}
+/* v45: AI-mærkning af illustrationer */
+.blog-fig figcaption{font-size:.85rem;color:var(--nat-2);margin-top:6px}
+.ai-maerke{display:inline-block;font-size:.8rem;color:var(--nat-2)}

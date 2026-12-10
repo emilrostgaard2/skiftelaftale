@@ -197,7 +197,7 @@
       var liste = andre.slice(visBedst ? 1 : 0, (visBedst ? 1 : 0) + (nu !== null ? 2 : 2)).map(function (x) { return raekke(x, nu); }).join('');
       if (nu !== null) liste += raekke(mig, nu, true);
       h += '<p class="g3-h">' + (visBedst ? 'Andre gode aftaler' : 'Billigste aftaler via os') + '</p><div class="g3-liste">' + liste + '</div>';
-      if (!b0.s.partner && b0.s.slug !== gSlug && (nu === null || nu - b0.aar >= 25)) h += '<p class="mnote">Billigst i min sammenligning ved ' + kwhT + ' kWh er <a href="' + grod + 'elselskaber/' + b0.s.slug + '/">' + b0.s.navn + '</a> med ' + kr(b0.aar) + ' om året. Vi samarbejder ikke med ' + b0.s.navn + ', så selskabet står under vores partnere.</p>';
+      if (!b0.s.partner && b0.s.slug !== gSlug && (nu === null || nu - b0.aar >= 25)) h += '<p class="mnote">Billigst i min sammenligning ved ' + kwhT + ' kWh er <a href="' + grod + 'elselskaber/' + b0.s.slug + '/">' + b0.s.navn + '</a> med ' + kr(b0.aar) + ' om året. Vi samarbejder ikke med ' + b0.s.navn + ', så selskabet står efter vores partnere i listen.</p>';
       h += '<p class="g3-fod">Priserne er det, du betaler til elselskabet ved ' + kwhT + ' kWh om året, inkl. moms og gebyrer. Selve strømmen, nettarif og afgifter er ens hos alle.</p><a class="knap stille fuld g3-alle" href="' + grod + 'billigste-elselskab/">Se alle ' + rp.length + ' elselskaber</a>';
       gres.innerHTML = h;
       // mobil-bjælke: vis den konkrete besparelse
