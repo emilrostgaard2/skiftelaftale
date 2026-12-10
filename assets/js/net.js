@@ -63,7 +63,7 @@
     var tegn = function () {
       $$('.hr-forbrug button', hr).forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.kwh === kwh ? 'true' : 'false'); });
       if (kInp && document.activeElement !== kInp) kInp.value = kwh;
-      if (!net || !D.net[net]) { ud.innerHTML = '<p class="hr-tom">Skriv dit postnummer, eller vælg dit netselskab, så regner vi hele din elregning ud.</p>'; return; }
+      if (!net || !D.net[net]) { ud.innerHTML = '<p class="hr-tom">Skriv dit postnummer, eller vælg dit netselskab, så regner siden hele din elregning ud.</p>'; return; }
       var f = faelles(net, kwh);
       var liste = S.map(function (s) { var b = selskabPris(s, kwh); return { s: s, p: b.p, aar: b.aar, total: b.aar + f.aar }; }).sort(function (a, b) { return a.total - b.total; });
       var bp = liste.filter(function (x) { return x.s.partner; })[0], b0 = liste[0];
@@ -85,8 +85,8 @@
         var v = pnInp.value.replace(/\D/g, '').slice(0, 4); pnInp.value = v;
         if (v.length < 4) { info.textContent = ''; return; }
         var ks = netFraPostnr(v); gemt.postnr = v; gem();
-        if (!ks.length) { info.textContent = 'Vi kender ikke netselskabet for ' + v + '. Vælg det selv på listen. Det står på din elregning.'; return; }
-        info.textContent = ks.length === 1 ? (ks.usikker ? 'Vi tror, at postnummer ' + v + ' hører til ' + D.net[ks[0]].navn + ', men er ikke sikre. Tjek din elregning.' : 'Postnummer ' + v + ' hører til ' + D.net[ks[0]].navn + '. Er det forkert, kan du vælge et andet.') : 'I postnummer ' + v + ' er der flere netselskaber: ' + ks.map(function (k) { return D.net[k].navn; }).join(', ') + '. Vi har valgt det mest udbredte. Tjek din elregning.';
+        if (!ks.length) { info.textContent = 'Postnummer ' + v + ' er ikke på listen. Vælg netselskabet selv. Det står på din elregning.'; return; }
+        info.textContent = ks.length === 1 ? (ks.usikker ? 'Postnummer ' + v + ' hører sandsynligvis til ' + D.net[ks[0]].navn + '. Tjek din elregning.' : 'Postnummer ' + v + ' hører til ' + D.net[ks[0]].navn + '. Er det forkert, kan du vælge et andet.') : 'I postnummer ' + v + ' er der flere netselskaber: ' + ks.map(function (k) { return D.net[k].navn; }).join(', ') + '. Det mest udbredte er valgt. Tjek din elregning.';
         saetNet(ks[0], true);
       });
       sel.addEventListener('change', function () { saetNet(sel.value); info.textContent = ''; });
@@ -94,7 +94,7 @@
       if (kInp) kInp.addEventListener('input', function () { var v = +kInp.value; if (v >= 500 && v <= 30000) { kwh = v; tegn(); } });
       var m = location.hash.match(/net=([a-z0-9-]+)/); if (m && D.net[m[1]]) net = m[1], sel.value = net;
       tegn();
-    }).catch(function () { ud.innerHTML = '<p class="hr-tom">Vi kunne ikke hente tariffer lige nu. Se tabellerne længere nede på siden.</p>'; });
+    }).catch(function () { ud.innerHTML = '<p class="hr-tom">Tarifferne kan ikke hentes lige nu. Se tabellerne længere nede på siden.</p>'; });
   }
 
   /* ---------- B: Guiden på forsiden – hele regningen under resultatet ---------- */
@@ -118,7 +118,7 @@
             h += '<p class="g3-hel-t">Hos ' + esc(bs.navn) + ' bliver hele elregningen ca. <b>' + kr(tot / 12) + ' om måneden</b> (' + dk(tot / kwh, 2) + ' kr. pr. kWh) med priserne lige nu' + (nu && nu - tot >= 12 ? ', mod ca. ' + kr(nu / 12) + ' i dag' : '') + '.</p>';
             h += '<details class="hr-det"><summary>Se hvad regningen består af</summary>' + deleHtml(f, kwh, { s: bs, aar: b.aar }) + '<p class="fodnote">Netselskab: ' + esc(f.n.navn) + '. Spotpris: gennemsnit de seneste 30 dage. Alt inkl. moms. <a href="' + rod + 'kwh-pris/#hele-regningen">Se beregningen for alle elselskaber</a>.</p></details>';
           }
-        } else h += '<p class="g3-hel-t svag">Skriv dit postnummer, så lægger vi spotpris, nettarif og afgifter oveni.</p>';
+        } else h += '<p class="g3-hel-t svag">Skriv dit postnummer, så lægges spotpris, nettarif og afgifter oveni.</p>';
         boks.innerHTML = h;
         var pi = $('#g-postnr', boks), ns2 = $('#g-net', boks);
         pi.addEventListener('input', function () {
@@ -138,7 +138,7 @@
   var tabeller = $$('table.rang.rt'), hhrk = $('#hh-rk');
   if (tabeller.length || hhrk) {
     var bar = document.createElement(hhrk ? 'details' : 'div'); bar.className = 'hel-bar';
-    bar.innerHTML = (hhrk ? '<summary><b>Se hele elregningen med dit postnummer</b></summary>' : '') + '<p class="hel-h">' + (hhrk ? '' : '<b>Se hele elregningen</b> ') + '<span>Priserne her er kun elselskabets del. Skriv dit postnummer, så lægger vi spotpris, nettarif og afgifter oveni.</span></p>' +
+    bar.innerHTML = (hhrk ? '<summary><b>Se hele elregningen med dit postnummer</b></summary>' : '') + '<p class="hel-h">' + (hhrk ? '' : '<b>Se hele elregningen</b> ') + '<span>Priserne her er kun elselskabets del. Skriv dit postnummer, så lægges spotpris, nettarif og afgifter oveni.</span></p>' +
       '<div class="hel-f"><label>Dit postnummer<input type="text" inputmode="numeric" maxlength="4" autocomplete="postal-code" class="hel-pn" placeholder="fx 8000"></label><label>Netselskab<select class="hel-net"><option value="">Vælg netselskab …</option></select></label><button type="button" class="hel-ryd" hidden>Vis kun elselskabets del</button></div><p class="hel-t lille" aria-live="polite"></p>';
     var anker = hhrk ? hhrk : (tabeller[0].closest('.rang-blok') || tabeller[0].closest('.tabel-rul') || tabeller[0]);
     if (hhrk) { anker.parentNode.insertBefore(bar, anker.nextSibling); if (gemt && gemt.net) bar.open = true; } else anker.parentNode.insertBefore(bar, anker);
@@ -172,7 +172,7 @@
       pn.addEventListener('input', function () {
         var v = pn.value.replace(/\D/g, '').slice(0, 4); pn.value = v; if (v.length < 4) return;
         var ks = netFraPostnr(v); gemt.postnr = v;
-        if (!ks.length) { gem(); tx.textContent = 'Vi kender ikke postnummer ' + v + '. Vælg dit netselskab i listen. Navnet står på din elregning.'; return; }
+        if (!ks.length) { gem(); tx.textContent = 'Postnummer ' + v + ' er ikke på listen. Vælg dit netselskab i listen. Navnet står på din elregning.'; return; }
         saet(ks[0]);
         if (ks.length > 1) tx.innerHTML += ' I ' + v + ' er der flere netselskaber. Vælg det rigtige i listen.';
       });

@@ -82,7 +82,7 @@
             : '<span class="rcta"><a class="knap" href="' + rod + 'go/' + x.s.slug + '/" rel="sponsored nofollow noopener" target="_blank" data-pos="beregner" aria-label="Se aftalen hos ' + x.s.navn + ' (reklamelink)">' + knapTekst(x, kwh) + '</a><span class="annonce">Reklamelink</span></span></li>');
       }).join('');
       var forskel = rp[rp.length - 1].aar - rp[0].aar;
-      if (spar) spar.innerHTML = 'Ved <b>' + kwh.toLocaleString('da-DK') + ' kWh</b> er der <b>' + kr(forskel) + '</b> om året til forskel på den billigste og den dyreste aftale i vores sammenligning.';
+      if (spar) spar.innerHTML = 'Ved <b>' + kwh.toLocaleString('da-DK') + ' kWh</b> er der <b>' + kr(forskel) + '</b> om året til forskel på den billigste og den dyreste aftale i min sammenligning.';
       $$('.typer button', ber).forEach(function (b) { b.setAttribute('aria-pressed', (+b.dataset.kwh === kwh) ? 'true' : 'false'); });
     };
     if (mit && mit.kwh) slider.value = Math.min(15000, Math.max(1000, mit.kwh));
@@ -197,7 +197,7 @@
       var liste = andre.slice(visBedst ? 1 : 0, (visBedst ? 1 : 0) + (nu !== null ? 2 : 2)).map(function (x) { return raekke(x, nu); }).join('');
       if (nu !== null) liste += raekke(mig, nu, true);
       h += '<p class="g3-h">' + (visBedst ? 'Andre gode aftaler' : 'Billigste aftaler via os') + '</p><div class="g3-liste">' + liste + '</div>';
-      if (!b0.s.partner && b0.s.slug !== gSlug && (nu === null || nu - b0.aar >= 25)) h += '<p class="mnote">Billigst i vores sammenligning ved ' + kwhT + ' kWh er <a href="' + grod + 'elselskaber/' + b0.s.slug + '/">' + b0.s.navn + '</a> med ' + kr(b0.aar) + ' om året. Vi samarbejder ikke med ' + b0.s.navn + ', så selskabet står under vores partnere.</p>';
+      if (!b0.s.partner && b0.s.slug !== gSlug && (nu === null || nu - b0.aar >= 25)) h += '<p class="mnote">Billigst i min sammenligning ved ' + kwhT + ' kWh er <a href="' + grod + 'elselskaber/' + b0.s.slug + '/">' + b0.s.navn + '</a> med ' + kr(b0.aar) + ' om året. Vi samarbejder ikke med ' + b0.s.navn + ', så selskabet står under vores partnere.</p>';
       h += '<p class="g3-fod">Priserne er det, du betaler til elselskabet ved ' + kwhT + ' kWh om året, inkl. moms og gebyrer. Selve strømmen, nettarif og afgifter er ens hos alle.</p><a class="knap stille fuld g3-alle" href="' + grod + 'billigste-elselskab/">Se alle ' + rp.length + ' elselskaber</a>';
       gres.innerHTML = h;
       // mobil-bjælke: vis den konkrete besparelse
@@ -359,7 +359,7 @@
       if (res.gammel) {
         var gd = new Date(res.gammel + 'T12:00:00');
         if (!note && grafEl && grafEl.parentNode) { note = document.createElement('p'); note.id = 'pris-note'; note.className = 'pris-note'; note.setAttribute('role', 'status'); grafEl.parentNode.insertBefore(note, grafEl); }
-        if (note) { note.hidden = false; note.textContent = 'Vi kan ikke hente dagens priser lige nu. Du ser priserne for ' + UG[gd.getDay()] + ' ' + gd.getDate() + '. ' + MDN[gd.getMonth()] + '. Prøv at genindlæse siden om lidt.'; }
+        if (note) { note.hidden = false; note.textContent = 'Dagens priser kan ikke hentes lige nu. Du ser priserne for ' + UG[gd.getDay()] + ' ' + gd.getDate() + '. ' + MDN[gd.getMonth()] + '. Prøv at genindlæse siden om lidt.'; }
       } else if (note) note.hidden = true;
       var nuTekst = $('.felt.nu > span');
       if (nuTekst) nuTekst.textContent = res.gammel ? 'pr. kWh kl. ' + pad(nu.getHours()) + '–' + pad((nu.getHours() + 1) % 24) + ' den dag' : 'pr. kWh lige nu';
@@ -473,7 +473,7 @@
       var harSnap = ($('#pris-nu') || {}).textContent && $('#pris-nu').textContent !== '–';
       if (harSnap) return; // statisk øjebliksbillede fra seneste udgivelse bliver stående
       if (graf && graf.hasAttribute('hidden')) { var sek = live.closest('section'); if (sek) sek.hidden = true; return; }
-      if (graf) graf.innerHTML = '<p class="graf-fejl">Vi kan ikke hente dagens priser lige nu. Prøv at genindlæse siden om lidt – eller se priserne direkte hos <a href="https://www.energidataservice.dk/" rel="noopener">Energi Data Service</a>.</p>';
+      if (graf) graf.innerHTML = '<p class="graf-fejl">Dagens priser kan ikke hentes lige nu. Prøv at genindlæse siden om lidt – eller se priserne direkte hos <a href="https://www.energidataservice.dk/" rel="noopener">Energi Data Service</a>.</p>';
     }
     function hent() {
       $$('.omraade:not(.dagvalg) button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.o === omr ? 'true' : 'false'); });
@@ -516,7 +516,7 @@
           var x = pn[String(+v)] || pn[v], a = x ? (Array.isArray(x) ? x : (x.net || [])) : [];
           a = a.filter(function (k) { return NETD && NETD.net[k]; });
           var t = $('#pv-tekst');
-          if (!a.length) { if (t) t.textContent = 'Vi kender ikke postnummer ' + v + '. Vælg dit netselskab i listen. Navnet står på din elregning.'; return; }
+          if (!a.length) { if (t) t.textContent = 'Postnummer ' + v + ' er ikke på listen. Vælg dit netselskab i listen. Navnet står på din elregning.'; return; }
           mitNet.postnr = v; vaelgNet(a[0]);
           if (a.length > 1 && t) t.textContent += ' I ' + v + ' er der flere netselskaber: ' + a.map(function (k) { return NETD.net[k].navn; }).join(', ') + '. Vælg det rigtige i listen.';
         }).catch(function () {});

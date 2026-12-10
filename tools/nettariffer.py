@@ -246,7 +246,7 @@ def blok_billigste(d, rod):
         f, _, _ = faelles(d, net, 4000); S = selskaber()
         p, s = min(((selskab_pris(x, 4000), x) for x in S), key=lambda x: x[0][0])
         ud.append(f'<li><b>{"Vestdanmark" if net == "n1" else "Østdanmark"} ({d["net"][net]["navn"]}):</b> {dk((f + p[0]) / 4000, 2)} kr. pr. kWh i alt hos {s["navn"]}, svarende til {kr((f + p[0]) / 12)} om måneden. Heraf går {kr(p[0] / 12)} til elselskabet.</li>')
-    return (f'<p>Tallene på denne side er den del, du betaler til elselskabet. Lægger vi spotpris, nettarif, Energinets tariffer, elafgift og moms oveni, ser hele regningen sådan ud ved 4.000 kWh om året ({dato_txt(d["opdateret"])}):</p>'
+    return (f'<p>Tallene på denne side er den del, du betaler til elselskabet. Lægges spotpris, nettarif, Energinets tariffer, elafgift og moms oveni, ser hele regningen sådan ud ved 4.000 kWh om året ({dato_txt(d["opdateret"])}):</p>'
             f'<ul>{"".join(ud)}</ul><p><a href="{rod}kwh-pris/#hele-regningen">Beregn hele elregningen med dit postnummer</a>, eller se <a href="{rod}nettarif/">nettariffen hos alle netselskaber</a>.</p>')
 
 MD_NAVN = ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"]
