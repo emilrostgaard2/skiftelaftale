@@ -1351,3 +1351,5 @@ a.tb-top .tb-v{color:#bfd9cf!important}
 /* v45: AI-mærkning af illustrationer */
 .blog-fig figcaption{font-size:.85rem;color:var(--nat-2);margin-top:6px}
 .ai-maerke{display:inline-block;font-size:.8rem;color:var(--nat-2)}
+/* v46: tabeller i anmeldelser passer i bredden på computer */
+@media (min-width:901px){.prosa .tabel-rul table.stak{font-size:.93rem}.prosa .tabel-rul table.stak th,.prosa .tabel-rul table.stak td{padding-left:8px;padding-right:8px}}
