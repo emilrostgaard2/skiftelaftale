@@ -344,6 +344,8 @@
       }).catch(function () {});
     }
     dagTekst(); setInterval(dagTekst, 600000);
+    $$('.taend-valg button').forEach(function (k) { k.addEventListener('click', function () { $$('.taend-valg button').forEach(function (o) { o.setAttribute('aria-pressed', o === k ? 'true' : 'false'); }); if (sidste) vis(sidste); }); });
+    if ($('#taend-dag')) $('#taend-dag').addEventListener('change', function () { if (sidste) vis(sidste); });
     function hentPN() { return PN ? Promise.resolve(PN) : hentJson('/data/postnr.json').then(function (d) { PN = d; return d; }); }
     function vis(res) {
       sidste = res;
@@ -423,6 +425,34 @@
           var st = fra[b.i].t.getHours(), sl = (fra[b.i + v[0] - 1].t.getHours() + 1) % 24;
           return '<li><span>' + v[1] + '</span><b class="tal">' + (erIdag && dagStr(fra[b.i].t) > idag ? 'i morgen ' : '') + 'kl. ' + pad(st) + '–' + pad(sl) + '</b><small>snit ' + krf(b.sum / v[0]) + ' kr./kWh</small></li>';
         }).join('');
+      }
+      // Hvornår skal jeg tænde: billigste vindue fra nu for det valgte apparat
+      var tr = $('#taend-res');
+      if (tr) {
+        var tb2 = $('.taend-valg button[aria-pressed="true"]') || $('.taend-valg button'), tkwh = +tb2.getAttribute('data-kwh'), tn = +tb2.getAttribute('data-t'), tnavn = tb2.getAttribute('data-n');
+        var kunDag = $('#taend-dag') && $('#taend-dag').checked, tbar = $('#taend-bar');
+        var fraP = res.gammel ? [] : dagIdag.filter(function (x) { return x.t.getHours() >= nu.getHours(); }).concat(harImorgen ? dagImorgen : []);
+        var okVindue = function (i) { if (!kunDag) return true; for (var j = 0; j < tn; j++) { var h = fraP[i + j].t.getHours(); if (h < 6 || h > 22) return false; } return true; };
+        var snitFra = function (i) { var sum = 0; for (var j = 0; j < tn; j++) sum += fraP[i + j].ore; return sum / tn; };
+        var bedstP = null; for (var pi = 0; pi + tn <= fraP.length; pi++) { if (!okVindue(pi)) continue; var sn = snitFra(pi); if (!bedstP || sn < bedstP.snit - 0.001) bedstP = { i: pi, snit: sn }; }
+        var kr2 = function (n) { return n.toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' kr.'; };
+        if (!bedstP) { tr.innerHTML = '<p>' + (res.gammel ? 'Dagens priser kan ikke hentes lige nu. Prøv igen om lidt.' : 'Der er ikke timer nok tilbage i dag. Morgendagens priser kommer normalt omkring kl. 13.') + '</p>'; if (tbar) tbar.innerHTML = ''; }
+        else {
+          var st2 = fraP[bedstP.i].t, sl2 = (fraP[bedstP.i + tn - 1].t.getHours() + 1) % 24, imorgenP = dagStr(st2) > idag;
+          var hvornaar = (imorgenP ? (st2.getHours() < 6 ? 'i nat ' : 'i morgen ') : '') + 'kl. ' + pad(st2.getHours()) + ' til ' + pad(sl2);
+          var prisB = tkwh * bedstP.snit / 100, harNu = fraP.length >= tn, prisN = harNu ? tkwh * snitFra(0) / 100 : null, sparP = prisN !== null ? prisN - prisB : 0;
+          var nuErBedst = bedstP.i === 0 || sparP < 0.005;
+          tr.innerHTML = '<p class="taend-svar">' + (nuErBedst ? 'Start nu' : 'Start ' + hvornaar) + '</p>' +
+            '<p class="taend-tal">' + (nuErBedst ? 'Det bliver ikke billigere i de timer, jeg kender prisen på. ' + tnavn.charAt(0).toUpperCase() + tnavn.slice(1) + ' koster ' + kr2(prisB) + ' lige nu.'
+              : tnavn.charAt(0).toUpperCase() + tnavn.slice(1) + ' koster <b>' + kr2(prisB) + '</b> ' + hvornaar + ' mod ' + kr2(prisN) + ', hvis du starter nu. <b class="taend-spar">Du sparer ' + kr2(sparP) + '</b>') + '</p>';
+          if (tbar) {
+            var vv = fraP.map(function (x) { return x.ore; }), mx = Math.max.apply(0, vv), mn = Math.min(Math.min.apply(0, vv), 0), sp2 = (mx - mn) || 1;
+            tbar.innerHTML = fraP.map(function (x, i) { var inde = i >= bedstP.i && i < bedstP.i + tn, h = x.t.getHours();
+              return '<span class="' + (inde ? 'on' : '') + '" style="height:' + Math.max(6, (x.ore - mn) / sp2 * 100).toFixed(0) + '%" title="kl. ' + pad(h) + ': ' + krf(x.ore) + ' kr."></span>' + ((h % 6 === 0 || i === 0) ? '<i style="left:' + (i / fraP.length * 100).toFixed(1) + '%">' + pad(h) + '</i>' : ''); }).join('');
+          }
+        }
+        var tnote = $('#taend-pris'); if (!tnote) { tnote = document.createElement('p'); tnote.id = 'taend-pris'; tnote.className = 'svag'; tr.parentNode.insertBefore(tnote, $('#taend-note')); }
+        tnote.textContent = alt ? 'Regnet med prisen i alt hos ' + nt.n.navn + ' inkl. moms (spotpris, nettarif, tariffer og elafgift). Dit elselskabs tillæg kommer oveni og er ens hele døgnet.' : 'Regnet med spotprisen inkl. moms. Nettarif og afgifter kommer oveni.';
       }
       var ek = $('#eksempler');
       if (ek) {
