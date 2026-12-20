@@ -194,9 +194,10 @@
           '<div class="g3-pris"><span>Din pris til selskabet</span><b>' + kr(bp.aar) + '/år</b>' + goLink(s, 'Skift til ' + s.navn + ' →', 'knap stor fuld', 'guide') + '</div></div>' +
           '<p class="g3-saadan"><b>Sådan foregår det:</b><span>1. Udfyld navn og adresse (ca. 5 min.)</span><span>2. Bekræft med MitID</span><span>3. ' + s.navn + ' opsiger ' + (gSlug && gSlug !== 'andet' ? selNavn() : 'din gamle aftale') + (gSlug && gSlug !== 'andet' ? ' for dig' : '') + '</span></p></div>';
       }
-      var liste = andre.slice(visBedst ? 1 : 0, (visBedst ? 1 : 0) + (nu !== null ? 2 : 2)).map(function (x) { return raekke(x, nu); }).join('');
+      var flere = andre.slice(visBedst ? 1 : 0).filter(function (x) { return nu === null || x.aar < nu - 1; }).slice(0, 2);
+      var liste = flere.map(function (x) { return raekke(x, nu); }).join('');
       if (nu !== null) liste += raekke(mig, nu, true);
-      h += '<p class="g3-h">' + (visBedst ? 'Andre gode aftaler' : 'Billigste aftaler via os') + '</p><div class="g3-liste">' + liste + '</div>';
+      h += '<p class="g3-h">' + (!flere.length ? 'Din aftale i dag' : visBedst ? (nu !== null ? 'Andre aftaler, der er billigere end din' : 'Andre gode aftaler') : 'Billigste aftaler via os') + '</p><div class="g3-liste">' + liste + '</div>';
       if (!b0.s.partner && b0.s.slug !== gSlug && (nu === null || nu - b0.aar >= 25)) h += '<p class="mnote">Billigst i min sammenligning ved ' + kwhT + ' kWh er <a href="' + grod + 'elselskaber/' + b0.s.slug + '/">' + b0.s.navn + '</a> med ' + kr(b0.aar) + ' om året. Vi samarbejder ikke med ' + b0.s.navn + ', så selskabet står efter vores partnere i listen.</p>';
       h += '<p class="g3-fod">Priserne er det, du betaler til elselskabet ved ' + kwhT + ' kWh om året, inkl. moms og gebyrer. Selve strømmen, nettarif og afgifter er ens hos alle.</p><a class="knap stille fuld g3-alle" href="' + grod + 'billigste-elselskab/">Se alle ' + rp.length + ' elselskaber</a>';
       gres.innerHTML = h;

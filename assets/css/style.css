@@ -1427,3 +1427,31 @@ h1,h2,h3{letter-spacing:-.02em}h1{font-weight:800}
 .tb-top:not(.tb-pille){background:var(--sand);color:var(--blaek)}
 .tb-top:not(.tb-pille) .tb-an{color:#5b4a12;border-color:#c9b26a}.tb-top:not(.tb-pille) .tb-v{color:var(--graa)}
 .tb-top:not(.tb-pille) b{color:var(--blaek)!important}.tb-top:not(.tb-pille) .tb-v{color:var(--graa)!important}.tb-top:not(.tb-pille) .tb-pil{color:var(--cta)}
+/* v49: brødkrumme i det grønne felt, bredt resultat i beregneren, fast venstrekolonne */
+.hero .krumme{background:none;box-shadow:none;clip-path:none;margin:0 auto;padding-top:14px;padding-bottom:0;color:#cfe3da}
+.hero .krumme a{color:#fff}.hero .krumme li,.hero .krumme span{color:#cfe3da}.hero .krumme li+li::before{color:#7fb39f}
+.hero:has(>.krumme),.hero-b:has(>.krumme),.hero-q1:has(>.krumme){padding-top:0}
+.krumme{padding-top:0;padding-bottom:0}
+.q2-kort .g3{border:0;box-shadow:none;padding:0;margin:0;border-radius:0}
+.hh-ber-g:has(.g3.klar){grid-template-columns:1fr;gap:22px}
+.hh-ber-g:has(.g3.klar)>div:first-child ul,.hh-ber-g:has(.g3.klar)>div:first-child .garantier{display:none}
+@media(min-width:1001px){
+.g3.klar #g-res::after{content:"";display:block;clear:both}
+.g3.klar #g-res>*{margin-left:calc(57% + 32px)}
+.g3.klar #g-res>.g3-banner,.g3.klar #g-res>.g3-bedst{float:left;clear:left;width:57%;margin-left:0}
+.g3.klar #g-res>.g3-hel{margin-top:0}
+.g3.klar #g-res>p{margin-left:calc(57% + 32px)!important}
+.g3.klar #g-res>.g3-alle{width:auto;display:flex}
+.g3.klar .g3-r{grid-template-columns:84px minmax(0,1fr) auto auto;gap:12px}
+.beregner>.plade:first-child{position:sticky;top:92px}
+}
+/* v49: billigste-elselskab */
+.tabel-fold{margin:18px 0;border:1px solid var(--v2-kant);border-radius:16px;background:#fff}
+.tabel-fold>summary{cursor:pointer;font-family:var(--display);font-weight:700;padding:16px 20px;min-height:52px;color:var(--gb)}
+.tabel-fold[open]>summary{border-bottom:1px solid var(--v2-kant)}
+.tabel-fold>*:not(summary){margin-left:14px;margin-right:14px}
+.gm-e{break-inside:avoid;background:#fff;border:1px solid var(--v2-kant);border-radius:16px;padding:16px 20px;margin:0 0 14px}
+.gm-e h3{margin-top:0;font-size:1.05rem}.gm-e p{font-size:.97rem}.gm-e p:last-child{margin-bottom:0}
+@media(min-width:901px){.gm-kol{column-count:2;column-gap:18px}}
+.beregner .res-r,.beregner .resultat>div{border-radius:16px}
+@media(min-width:1001px){.beregner{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}}
