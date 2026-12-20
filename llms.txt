@@ -20,6 +20,8 @@
 - [Skift elselskab](https://skiftelaftale.dk/skift-elselskab/): guide i 5 trin
 - [Skiftetjek](https://skiftelaftale.dk/skiftetjek/): tjekliste efter et skifte med påmindelse til kalenderen
 - [Prisvagt](https://skiftelaftale.dk/prisvagt/): gratis mail, når et elselskab ændrer tillæg, abonnement eller gebyrer
+- [Prishistorik](https://skiftelaftale.dk/prishistorik/): pris pr. selskab ved hver kontrol, også som JSON
+- [Små og lokale elselskaber](https://skiftelaftale.dk/flere-elselskaber/): priser hos 9 mindre selskaber uden for hovedlisten
 - [Sådan sammenligner vi](https://skiftelaftale.dk/saadan-sammenligner-vi/): metode og score
 - [Elafgift 2026](https://skiftelaftale.dk/elafgift/)
 - [Fastpris på el](https://skiftelaftale.dk/fastpris-el/): alle fastprisaftaler med kWh-pris og binding

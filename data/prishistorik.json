@@ -1,0 +1,454 @@
+{
+ "kilde": "SkiftElaftale.dk",
+ "licens": "CC BY 4.0",
+ "note": "Billigste aftale pr. selskab ved 4.000 kWh om året: tillæg, abonnement og faste gebyrer inkl. moms. Spotpris, nettarif og afgifter er ikke med.",
+ "kontroller": [
+  "2026-10-22",
+  "2026-11-20",
+  "2026-12-20"
+ ],
+ "selskaber": {
+  "altid-energi": {
+   "navn": "Altid Energi",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "Strøm til indkøbspris",
+     "kr": 216
+    },
+    "2026-11-20": {
+     "aftale": "Strøm til indkøbspris",
+     "kr": 216
+    },
+    "2026-12-20": {
+     "aftale": "Strøm til indkøbspris",
+     "kr": 216
+    }
+   }
+  },
+  "enkel-energi": {
+   "navn": "Enkel Energi",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "enkel kvartal",
+     "kr": 216
+    },
+    "2026-11-20": {
+     "aftale": "enkel kvartal",
+     "kr": 216
+    },
+    "2026-12-20": {
+     "aftale": "enkel kvartal",
+     "kr": 216
+    }
+   }
+  },
+  "gasel": {
+   "navn": "Gasel",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "El til børspris",
+     "kr": 289
+    },
+    "2026-11-20": {
+     "aftale": "El til børspris",
+     "kr": 289
+    },
+    "2026-12-20": {
+     "aftale": "El til børspris",
+     "kr": 289
+    }
+   }
+  },
+  "modstroem": {
+   "navn": "Modstrøm",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "EnkEL",
+     "kr": 520
+    },
+    "2026-11-20": {
+     "aftale": "EnkEL",
+     "kr": 520
+    },
+    "2026-12-20": {
+     "aftale": "EnkEL",
+     "kr": 520
+    }
+   }
+  },
+  "go-energi": {
+   "navn": "go'energi",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "go'kvartal energi",
+     "kr": 480
+    },
+    "2026-11-20": {
+     "aftale": "go'kvartal energi",
+     "kr": 480
+    },
+    "2026-12-20": {
+     "aftale": "go'kvartal energi",
+     "kr": 480
+    }
+   }
+  },
+  "jysk-energi": {
+   "navn": "Jysk Energi",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "Variabel Strøm, med aconto (kvartal forud)",
+     "kr": 499
+    },
+    "2026-11-20": {
+     "aftale": "Variabel Strøm, med aconto (kvartal forud)",
+     "kr": 499
+    },
+    "2026-12-20": {
+     "aftale": "Variabel Strøm, med aconto (kvartal forud)",
+     "kr": 499
+    }
+   }
+  },
+  "aura": {
+   "navn": "AURA",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "AURA POWER",
+     "kr": 678
+    },
+    "2026-11-20": {
+     "aftale": "AURA POWER",
+     "kr": 678
+    },
+    "2026-12-20": {
+     "aftale": "AURA POWER",
+     "kr": 678
+    }
+   }
+  },
+  "ok": {
+   "navn": "OK",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "OK El Højt Forbrug",
+     "kr": 654
+    },
+    "2026-11-20": {
+     "aftale": "OK El Højt Forbrug",
+     "kr": 654
+    },
+    "2026-12-20": {
+     "aftale": "OK El Højt Forbrug",
+     "kr": 654
+    }
+   }
+  },
+  "ewii": {
+   "navn": "EWII",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "Plus El",
+     "kr": 608
+    },
+    "2026-11-20": {
+     "aftale": "Plus El",
+     "kr": 608
+    },
+    "2026-12-20": {
+     "aftale": "Plus El",
+     "kr": 608
+    }
+   }
+  },
+  "norlys": {
+   "navn": "Norlys",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "FlexEl",
+     "kr": 736
+    },
+    "2026-11-20": {
+     "aftale": "FlexEl",
+     "kr": 736
+    },
+    "2026-12-20": {
+     "aftale": "FlexEl",
+     "kr": 736
+    }
+   }
+  },
+  "andel-energi": {
+   "navn": "Andel Energi",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "FlexEnergi",
+     "kr": 823
+    },
+    "2026-11-20": {
+     "aftale": "FlexEnergi",
+     "kr": 825
+    },
+    "2026-12-20": {
+     "aftale": "FlexEnergi",
+     "kr": 825
+    }
+   }
+  },
+  "nrgi": {
+   "navn": "NRGi",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "NRGi Time",
+     "kr": 708
+    },
+    "2026-11-20": {
+     "aftale": "NRGi Time",
+     "kr": 708
+    },
+    "2026-12-20": {
+     "aftale": "NRGi Time",
+     "kr": 708
+    }
+   }
+  },
+  "dcc-energi": {
+   "navn": "DCC Energi",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "Flex",
+     "kr": 630
+    },
+    "2026-11-20": {
+     "aftale": "Flex",
+     "kr": 630
+    },
+    "2026-12-20": {
+     "aftale": "Flex",
+     "kr": 630
+    }
+   }
+  },
+  "verdo": {
+   "navn": "Verdo",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "Variabel pris Vest (DK1)",
+     "kr": 929
+    },
+    "2026-11-20": {
+     "aftale": "Variabel pris Vest (DK1)",
+     "kr": 929
+    },
+    "2026-12-20": {
+     "aftale": "Variabel pris Vest (DK1)",
+     "kr": 929
+    }
+   }
+  },
+  "clever": {
+   "navn": "Clever",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "Clever Power",
+     "kr": 708
+    },
+    "2026-11-20": {
+     "aftale": "Clever Power",
+     "kr": 708
+    },
+    "2026-12-20": {
+     "aftale": "Clever Power",
+     "kr": 708
+    }
+   }
+  },
+  "kaernfull": {
+   "navn": "Kärnfull Energi",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "Kärnfull Atomkraft",
+     "kr": 842
+    },
+    "2026-11-20": {
+     "aftale": "Kärnfull Atomkraft",
+     "kr": 842
+    },
+    "2026-12-20": {
+     "aftale": "Kärnfull Atomkraft",
+     "kr": 842
+    }
+   }
+  },
+  "nordisk-energi": {
+   "navn": "Nordisk Energi",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "Spot",
+     "kr": 200
+    },
+    "2026-11-20": {
+     "aftale": "Spot",
+     "kr": 200
+    }
+   }
+  },
+  "sef-energi": {
+   "navn": "SEF Energi",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "BareEl",
+     "kr": 468
+    },
+    "2026-11-20": {
+     "aftale": "BareEl",
+     "kr": 468
+    },
+    "2026-12-20": {
+     "aftale": "BareEl",
+     "kr": 468
+    }
+   }
+  },
+  "looad": {
+   "navn": "Looad",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "Looad Energy",
+     "kr": 644
+    },
+    "2026-11-20": {
+     "aftale": "Looad Energy",
+     "kr": 644
+    },
+    "2026-12-20": {
+     "aftale": "Looad Energy",
+     "kr": 644
+    }
+   }
+  },
+  "evdk": {
+   "navn": "evdk",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "evdk Elaftale",
+     "kr": 804
+    },
+    "2026-11-20": {
+     "aftale": "evdk Elaftale",
+     "kr": 804
+    },
+    "2026-12-20": {
+     "aftale": "evdk Elaftale",
+     "kr": 804
+    }
+   }
+  },
+  "cheap-energy": {
+   "navn": "Cheap Energy",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "Variabel Garanti",
+     "kr": 1508
+    },
+    "2026-11-20": {
+     "aftale": "Variabel Garanti",
+     "kr": 1508
+    },
+    "2026-12-20": {
+     "aftale": "Variabel Garanti",
+     "kr": 1508
+    }
+   }
+  },
+  "greenbow": {
+   "navn": "Greenbow",
+   "med_fra": "2026-10-22",
+   "priser": {
+    "2026-10-22": {
+     "aftale": "Greenbow Elaftale",
+     "kr": 768
+    },
+    "2026-11-20": {
+     "aftale": "Greenbow Elaftale",
+     "kr": 768
+    },
+    "2026-12-20": {
+     "aftale": "Greenbow Elaftale",
+     "kr": 768
+    }
+   }
+  },
+  "vindstoed": {
+   "navn": "Vindstød",
+   "med_fra": "2026-12-03",
+   "priser": {
+    "2026-12-20": {
+     "aftale": "BasisVind",
+     "kr": 200
+    }
+   }
+  },
+  "energi-fyn": {
+   "navn": "Energi Fyn",
+   "med_fra": "2026-12-03",
+   "priser": {
+    "2026-12-20": {
+     "aftale": "SpotEl",
+     "kr": 656
+    }
+   }
+  },
+  "bornholms-energi": {
+   "navn": "Bornholms Energi",
+   "med_fra": "2026-12-03",
+   "priser": {
+    "2026-12-20": {
+     "aftale": "TimeEnergi",
+     "kr": 490
+    }
+   }
+  },
+  "samstroem": {
+   "navn": "Samstrøm",
+   "med_fra": "2026-12-03",
+   "priser": {
+    "2026-12-20": {
+     "aftale": "REN SPAR",
+     "kr": 480
+    }
+   }
+  },
+  "sk-energi": {
+   "navn": "SK Energi",
+   "med_fra": "2026-12-10",
+   "priser": {
+    "2026-12-20": {
+     "aftale": "Flex el",
+     "kr": 680
+    }
+   }
+  }
+ }
+}
