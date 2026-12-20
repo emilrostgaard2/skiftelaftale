@@ -65,7 +65,23 @@
   if (ber && data.length) {
     var slider = $('#forbrug'), tal = $('#forbrug-tal'), ul = $('#resultat'), spar = $('#spar-tekst');
     var rod = ber.getAttribute('data-rod') || '';
-    var sortMode = 'partner';
+    var sortMode = ber.getAttribute('data-sort') === 'pris' ? 'pris' : 'partner';
+    var SCX = window.SCORE || {}, SCD = window.SCOREDEL || {}, NETB = null, treSvar = $('#tre-svar');
+    var MDR = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'];
+    var datoTekst = function (d) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? (+m[3]) + '. ' + MDR[+m[2] - 1] + ' ' + m[1] : ''; };
+    var scoreLinje = function (s) { var sc = SCX[s.slug], d = SCD[s.slug]; if (!sc) return ''; return '<small class="r-sc">Min score ' + sc + (d ? ': pris ' + d[0] + ', ' + (d[1] ? 'tilfredshed ' + d[1] + ', ' : '') + 'vilkår ' + d[2] : '') + '</small>'; };
+    var kildeLinje = function (p) { if (!p.kilde) return ''; return '<small class="r-kilde"><a href="' + p.kilde + '" rel="noopener" target="_blank">Selskabets prisside</a>' + (p.tjekket ? ', tjekket ' + datoTekst(p.tjekket) : '') + '</small>'; };
+    var helLinje = function (x, kwh) { if (!NETB) return ''; return '<small class="r-hel">Hele regningen ca. ' + kr((x.aar + NETB.f(kwh)) / 12) + '/md.</small>'; };
+    var cta = function (x, kwh, pos) { return x.s.partner === false ? '<a class="knap neutral" href="' + rod + 'elselskaber/' + x.s.slug + '/">Læs anmeldelse</a>' : '<a class="knap" href="' + rod + 'go/' + x.s.slug + '/" rel="sponsored nofollow noopener" target="_blank" data-pos="' + pos + '" aria-label="Se aftalen hos ' + x.s.navn + ' (reklamelink)">Se aftalen</a><span class="annonce">Reklamelink</span>'; };
+    var tegnTre = function (rp, kwh) {
+      if (!treSvar) return;
+      var b0 = rp[0], bp = rp.filter(function (x) { return x.s.partner; })[0];
+      var bs = rp.slice().sort(function (a, c) { return parseFloat((SCX[c.s.slug] || '0').replace(',', '.')) - parseFloat((SCX[a.s.slug] || '0').replace(',', '.')); })[0];
+      var kort = function (titel, x, ekstra) { return '<div class="ts-k"><span class="ts-t">' + titel + (x.s.partner ? ' <i class="ts-a">Annonce</i>' : '') + '</span><b class="ts-n"><a href="' + rod + 'elselskaber/' + x.s.slug + '/">' + x.s.navn + '</a></b><span class="ts-p tal">' + kr(x.aar) + ' <small>om året til elselskabet</small></span><span class="ts-e">' + ekstra + '</span><span class="ts-c">' + cta(x, kwh, 'tre-svar') + '</span></div>'; };
+      treSvar.innerHTML = kort('Billigst af alle 26', b0, b0.s.partner ? 'Vi får betaling, hvis du skifter via linket.' : 'Vi samarbejder ikke med ' + b0.s.navn + ' og tjener intet på det.') +
+        (bp ? kort('Billigst blandt vores partnere', bp, kr(bp.aar - b0.aar) + ' dyrere om året end den billigste.') : '') +
+        (bs ? kort('Højeste samlede score', bs, 'Score ' + SCX[bs.s.slug] + ' af 10 for pris, tilfredshed og vilkår.') : '');
+    };
     var tegn = function () {
       var kwh = +slider.value, rp = rangliste(kwh);
       var r = sortMode === 'pris' ? rp : rp.filter(function (x) { return x.s.partner; }).concat(rp.filter(function (x) { return !x.s.partner; }));
@@ -75,12 +91,13 @@
       ul.innerHTML = r.map(function (x, i) {
         return (i === forsteIkke ? '<li class="skille">Øvrige selskaber, som vi ikke samarbejder med</li>' : '') + '<li' + (erMin(x) ? ' class="min"' : '') + '><span class="nr">' + (i + 1) + '</span>' +
           (x.s.logo ? '<img src="' + rod + 'assets/img/logos/' + x.s.logo + '" alt="' + x.s.navn + ' logo" width="92" height="30" loading="lazy">' : '<span class="tekstlogo" aria-hidden="true">' + x.s.navn + '</span>') +
-          '<span class="navn"><a href="' + rod + 'elselskaber/' + x.s.slug + '/">' + x.s.navn + '</a>' + (erMin(x) ? ' <span class="maerke gul">Din aftale i dag</span>' : '') + '<small>' + x.p.navn + ': ' + fmt(x.p.tillaeg, 1) + ' øre/kWh + ' + fmt(aboVed(x.p, kwh), 2) + ' kr./md.</small></span>' +
-          '<span class="pris tal">' + kr(x.aar) + '<small>pr. år til elselskabet</small></span>' +
+          '<span class="navn"><a href="' + rod + 'elselskaber/' + x.s.slug + '/">' + x.s.navn + '</a>' + (erMin(x) ? ' <span class="maerke gul">Din aftale i dag</span>' : '') + (sortMode === 'pris' && x.s.partner ? ' <i class="ts-a">Annonce</i>' : '') + '<small>' + x.p.navn + ': ' + fmt(x.p.tillaeg, 1) + ' øre/kWh + ' + fmt(aboVed(x.p, kwh), 2) + ' kr./md.</small>' + scoreLinje(x.s) + kildeLinje(x.p) + '</span>' +
+          '<span class="pris tal">' + kr(x.aar) + '<small>pr. år til elselskabet</small>' + helLinje(x, kwh) + '</span>' +
           (x.s.partner === false
             ? '<span class="rcta"><a class="knap neutral" href="' + x.s.web + '" rel="nofollow noopener" target="_blank" data-pos="beregner" aria-label="Se hos selskabet: ' + x.s.navn + '">Se hos selskabet</a></span></li>'
             : '<span class="rcta"><a class="knap" href="' + rod + 'go/' + x.s.slug + '/" rel="sponsored nofollow noopener" target="_blank" data-pos="beregner" aria-label="Se aftalen hos ' + x.s.navn + ' (reklamelink)">' + knapTekst(x, kwh) + '</a><span class="annonce">Reklamelink</span></span></li>');
       }).join('');
+      tegnTre(rp, kwh);
       var forskel = rp[rp.length - 1].aar - rp[0].aar;
       if (spar) spar.innerHTML = 'Ved <b>' + kwh.toLocaleString('da-DK') + ' kWh</b> er der <b>' + kr(forskel) + '</b> om året til forskel på den billigste og den dyreste aftale i min sammenligning.';
       $$('.typer button', ber).forEach(function (b) { b.setAttribute('aria-pressed', (+b.dataset.kwh === kwh) ? 'true' : 'false'); });
@@ -92,6 +109,14 @@
       sortMode = b.dataset.sort; ber.classList.toggle('pris', sortMode === 'pris'); $$('.sortvalg button', ber).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); tegn(); }); });
     $$('.typer button', ber).forEach(function (b) { b.addEventListener('click', function () { slider.value = b.dataset.kwh; tegn(); }); });
     tegn();
+    // Hele regningen ved siden af elselskabets del: spot, nettarif, tariffer og elafgift fra samme datafil som resten af siden
+    if (ber.hasAttribute('data-hel') && window.fetch) fetch(rod + 'data/nettariffer.json').then(function (r) { return r.json(); }).then(function (d) {
+      var gemt = {}; try { gemt = JSON.parse(localStorage.getItem('mit-net')) || {}; } catch (e) {}
+      var k = gemt.net && d.net[gemt.net] ? gemt.net : 'n1', n = d.net[k], st = d.stat, ore = (d.spot30[n.omraade] + n.snit + st.system + st.transmission + st.elafgift) * 1.25;
+      NETB = { navn: n.navn, egen: k === gemt.net, f: function (kwh) { return ore * kwh / 100 + 12 * (n.abo || 0) * 1.25; } };
+      var hn = $('#hel-note'); if (hn) hn.innerHTML = 'Hele regningen er regnet med nettariffen hos ' + n.navn + ', spotprisen de seneste 30 dage, tariffer, elafgift og moms.' + (NETB.egen ? '' : ' <a href="' + rod + 'kwh-pris/#helregning">Skriv dit postnummer</a> for at bruge dit eget netselskab.');
+      tegn();
+    }).catch(function () {});
   }
 
 
@@ -121,6 +146,8 @@
       var mn = $('.mnote', blok); if (mn) mn.hidden = b.dataset.sort === 'pris';
     }); });
   });
+
+  $$('.rang-blok[data-start="pris"] .sortvalg button[data-sort="pris"]').forEach(function (b) { b.click(); });
 
   /* ---------- Filtre på rangtabeller ---------- */
   $$('.rang-blok').forEach(function (blok) {

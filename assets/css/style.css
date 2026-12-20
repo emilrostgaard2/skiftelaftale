@@ -1474,3 +1474,25 @@ h1,h2,h3{letter-spacing:-.02em}h1{font-weight:800}
 .taend-bar span.on{background:var(--gb)}
 .taend-bar i{position:absolute;bottom:-20px;font-style:normal;font-size:.78rem;color:var(--graa)}
 @media(max-width:640px){.taend{padding:18px 16px}.taend-valg button{padding:9px 14px;font-size:.93rem}}
+/* v51: score i tre dele, hele regningen, tre svar */
+.resultat .navn small.r-sc,.resultat .navn small.r-kilde{font-size:.8rem;margin-top:1px}
+.resultat .navn small.r-kilde a{color:var(--gb)}
+.resultat .pris small.r-hel{margin-top:3px;color:var(--blaek);font-weight:600}
+.resultat .navn .annonce{font-size:.72rem;margin-left:6px;vertical-align:1px}
+.hel-note{font-size:.88rem;color:var(--graa);margin:0 0 10px}.hel-note:empty{display:none}
+.hh-del{font-size:.84rem;color:var(--graa);margin:2px 0 0}
+.hh-pr small.hh-hel{display:block;color:var(--blaek);font-weight:600;margin-top:2px}
+.hh-fod-n{font-size:.88rem;color:var(--graa);margin:14px 0 0}
+.tre-svar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+.tre-svar:empty{display:none}
+.ts-k{background:#fff;border:1px solid var(--v2-kant);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.ts-k:first-child{border:2px solid var(--gb)}
+.ts-t{font:700 .82rem var(--display);color:var(--gb)}.ts-t .annonce{margin-left:6px;font-weight:400}
+.ts-n{font:800 1.25rem var(--display);letter-spacing:-.01em}.ts-n a{color:var(--blaek);text-decoration:none}.ts-n a:hover{text-decoration:underline}
+.ts-p{font:800 1.5rem var(--display);letter-spacing:-.02em}.ts-p small{font:500 .82rem var(--tekst);color:var(--graa);letter-spacing:0}
+.ts-e{font-size:.9rem;color:var(--graa);flex:1}
+.ts-c{margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ts-c .knap{min-height:44px}
+@media(max-width:800px){.tre-svar{grid-template-columns:1fr;gap:10px}}
+.ts-a{font:400 .72rem var(--tekst);font-style:normal;color:var(--graa);border:1px solid #c8d2cc;border-radius:4px;padding:0 5px;margin-left:6px}
+@media(max-width:900px){.resultat .pris{flex-wrap:wrap}.resultat .pris small.r-hel{flex-basis:100%;margin-top:0}}
+.hh-faner button small{opacity:1}.hh-faner button{color:#3f4f48}
