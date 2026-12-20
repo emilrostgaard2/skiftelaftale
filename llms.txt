@@ -18,6 +18,7 @@
 - [Elpriser i dag](https://skiftelaftale.dk/elpriser/) og [i morgen](https://skiftelaftale.dk/elpriser/i-morgen/): spotpris time for time fra Energi Data Service
 - [Prisindeks](https://skiftelaftale.dk/prisindeks/): månedlig tidsserie, CSV, CC BY 4.0
 - [Skift elselskab](https://skiftelaftale.dk/skift-elselskab/): guide i 5 trin
+- [Skiftetjek](https://skiftelaftale.dk/skiftetjek/): tjekliste efter et skifte med påmindelse til kalenderen
 - [Sådan sammenligner vi](https://skiftelaftale.dk/saadan-sammenligner-vi/): metode og score
 - [Elafgift 2026](https://skiftelaftale.dk/elafgift/)
 - [Fastpris på el](https://skiftelaftale.dk/fastpris-el/): alle fastprisaftaler med kWh-pris og binding

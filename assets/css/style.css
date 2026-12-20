@@ -1496,3 +1496,11 @@ h1,h2,h3{letter-spacing:-.02em}h1{font-weight:800}
 .ts-a{font:400 .72rem var(--tekst);font-style:normal;color:var(--graa);border:1px solid #c8d2cc;border-radius:4px;padding:0 5px;margin-left:6px}
 @media(max-width:900px){.resultat .pris{flex-wrap:wrap}.resultat .pris small.r-hel{flex-basis:100%;margin-top:0}}
 .hh-faner button small{opacity:1}.hh-faner button{color:#3f4f48}
+/* v51: skiftetjek */
+.st-liste{list-style:none;padding:0;counter-reset:st}
+.st-liste li{margin:0 0 10px;background:#fff;border:1px solid var(--v2-kant);border-radius:14px}
+.st-liste label{display:block;padding:14px 16px 14px 52px;position:relative;cursor:pointer;min-height:48px}
+.st-liste input{position:absolute;left:16px;top:16px;width:22px;height:22px;accent-color:var(--gb)}
+.st-liste li:has(input:checked){background:var(--gb-lys);border-color:#b9d8c9}
+.st-dato{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:10px 0}
+.st-dato label{font-weight:600}.st-dato input{min-height:46px;padding:8px 12px;border:1.5px solid var(--v2-felt);border-radius:10px;font:inherit}
