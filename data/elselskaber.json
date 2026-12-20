@@ -1,7 +1,7 @@
 {
  "kilde": "SkiftElaftale.dk",
  "licens": "CC BY 4.0",
- "tjekket": "2026-12-03",
+ "tjekket": "2026-12-20",
  "note": "Priser inkl. moms. tillaeg_oere = øre/kWh oven i spotpris. abo_kr_md = kr./md. gebyr_kr_aar = faste gebyrer ved billigste betalingsmåde.",
  "selskaber": [
   {
@@ -44,7 +44,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 216,
      "aarspris_4000": 216,
-     "aarspris_8000": 456
+     "aarspris_8000": 456,
+     "tjekket": "2026-12-20",
+     "kilde": "https://altidenergi.dk/priser/"
     }
    ],
    "score": 7.9
@@ -68,7 +70,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 216,
      "aarspris_4000": 216,
-     "aarspris_8000": 216
+     "aarspris_8000": 216,
+     "tjekket": "2026-12-20",
+     "kilde": "https://enkelenergi.dk/elaftale"
     },
     {
      "navn": "enkel strøm",
@@ -79,18 +83,22 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 376,
      "aarspris_4000": 416,
-     "aarspris_8000": 496
+     "aarspris_8000": 496,
+     "tjekket": "2026-12-20",
+     "kilde": "https://enkelenergi.dk/elaftale"
     },
     {
      "navn": "enkel natur",
-     "tillaeg_oere": 2,
+     "tillaeg_oere": 0,
      "abo_kr_md": 48,
      "trin": null,
      "gebyr_kr_aar": 0,
      "gebyr_oere_kwh": 0,
-     "aarspris_2000": 616,
-     "aarspris_4000": 656,
-     "aarspris_8000": 736
+     "aarspris_2000": 576,
+     "aarspris_4000": 576,
+     "aarspris_8000": 576,
+     "tjekket": "2026-12-20",
+     "kilde": "https://enkelenergi.dk/elaftale"
     }
    ],
    "score": 7.8
@@ -114,7 +122,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 169,
      "aarspris_4000": 289,
-     "aarspris_8000": 529
+     "aarspris_8000": 529,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.gasel.dk/el/"
     }
    ],
    "score": 8.1
@@ -138,7 +148,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 320,
      "aarspris_4000": 520,
-     "aarspris_8000": 920
+     "aarspris_8000": 920,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.modstroem.dk/privat/bliv-kunde-enkel/"
     }
    ],
    "score": 5.0
@@ -162,7 +174,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 330,
      "aarspris_4000": 480,
-     "aarspris_8000": 780
+     "aarspris_8000": 780,
+     "tjekket": "2026-12-20",
+     "kilde": "https://go-energi.dk/elprodukter/elprodukter-til-private"
     },
     {
      "navn": "go'måned energi",
@@ -173,7 +187,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 498,
      "aarspris_4000": 648,
-     "aarspris_8000": 948
+     "aarspris_8000": 948,
+     "tjekket": "2026-12-20",
+     "kilde": "https://go-energi.dk/elprodukter/elprodukter-til-private"
     },
     {
      "navn": "go'kvartal vind",
@@ -184,7 +200,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 430,
      "aarspris_4000": 680,
-     "aarspris_8000": 1180
+     "aarspris_8000": 1180,
+     "tjekket": "2026-12-20",
+     "kilde": "https://go-energi.dk/elprodukter/elprodukter-til-private"
     },
     {
      "navn": "go'måned vind",
@@ -195,7 +213,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 598,
      "aarspris_4000": 848,
-     "aarspris_8000": 1348
+     "aarspris_8000": 1348,
+     "tjekket": "2026-12-20",
+     "kilde": "https://go-energi.dk/elprodukter/elprodukter-til-private"
     }
    ],
    "score": 6.5
@@ -219,7 +239,9 @@
      "gebyr_oere_kwh": 0.02,
      "aarspris_2000": 498,
      "aarspris_4000": 499,
-     "aarspris_8000": 500
+     "aarspris_8000": 500,
+     "tjekket": "2026-12-20",
+     "kilde": "https://jyskenergi.dk/je-product/variabel-stroem/"
     },
     {
      "navn": "Variabel Strøm, uden aconto (måned bagud)",
@@ -230,7 +252,9 @@
      "gebyr_oere_kwh": 0.02,
      "aarspris_2000": 678,
      "aarspris_4000": 679,
-     "aarspris_8000": 680
+     "aarspris_8000": 680,
+     "tjekket": "2026-12-20",
+     "kilde": "https://jyskenergi.dk/je-product/variabel-stroem/"
     }
    ],
    "score": 6.4
@@ -254,7 +278,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 542,
      "aarspris_4000": 742,
-     "aarspris_8000": 1142
+     "aarspris_8000": 1142,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.aura.dk/el/flexel/"
     },
     {
      "navn": "AURA POWER",
@@ -265,7 +291,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 678,
      "aarspris_4000": 678,
-     "aarspris_8000": 678
+     "aarspris_8000": 678,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.aura.dk/el/alle-elaftaler/"
     },
     {
      "navn": "AURA Light",
@@ -276,7 +304,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 550,
      "aarspris_4000": 1010,
-     "aarspris_8000": 1930
+     "aarspris_8000": 1930,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.aura.dk/el/alle-elaftaler/"
     }
    ],
    "score": 5.7
@@ -300,7 +330,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 446,
      "aarspris_4000": 826,
-     "aarspris_8000": 1586
+     "aarspris_8000": 1586,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.ok.dk/privat/produkter/el/bestil-ok-el/ok-el-lavt-forbrug"
     },
     {
      "navn": "OK El Højt Forbrug",
@@ -311,7 +343,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 654,
      "aarspris_4000": 654,
-     "aarspris_8000": 654
+     "aarspris_8000": 654,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.ok.dk/privat/produkter/el/bestil-ok-el/ok-el-hoejt-forbrug"
     },
     {
      "navn": "OK El Lavt Forbrug + Dansk vindstrøm",
@@ -322,7 +356,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 566,
      "aarspris_4000": 1066,
-     "aarspris_8000": 2066
+     "aarspris_8000": 2066,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.ok.dk/privat/produkter/el/bestil-ok-el/ok-el-lavt-forbrug"
     },
     {
      "navn": "OK El Højt Forbrug + Dansk vindstrøm",
@@ -333,7 +369,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 774,
      "aarspris_4000": 894,
-     "aarspris_8000": 1134
+     "aarspris_8000": 1134,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.ok.dk/privat/produkter/el/bestil-ok-el/ok-el-hoejt-forbrug"
     }
    ],
    "score": 6.0
@@ -357,7 +395,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 478,
      "aarspris_4000": 608,
-     "aarspris_8000": 868
+     "aarspris_8000": 868,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.ewii.dk/privat/el/plus-el/"
     },
     {
      "navn": "Basis El",
@@ -368,7 +408,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 330,
      "aarspris_4000": 660,
-     "aarspris_8000": 1320
+     "aarspris_8000": 1320,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.ewii.dk/privat/el/basis-el/"
     },
     {
      "navn": "Prisloft El",
@@ -379,7 +421,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 1180,
      "aarspris_4000": 2180,
-     "aarspris_8000": 4180
+     "aarspris_8000": 4180,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.ewii.dk/privat/el/elpriser/"
     }
    ],
    "score": 5.5
@@ -403,7 +447,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 542,
      "aarspris_4000": 736,
-     "aarspris_8000": 1124
+     "aarspris_8000": 1124,
+     "tjekket": "2026-12-20",
+     "kilde": "https://norlys.dk/el/flexel/"
     }
    ],
    "score": 3.2
@@ -427,7 +473,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 533,
      "aarspris_4000": 825,
-     "aarspris_8000": 1410
+     "aarspris_8000": 1410,
+     "tjekket": "2026-12-20",
+     "kilde": "https://andelenergi.dk/el/flexenergi/"
     }
    ],
    "score": 2.7
@@ -451,7 +499,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 528,
      "aarspris_4000": 708,
-     "aarspris_8000": 1068
+     "aarspris_8000": 1068,
+     "tjekket": "2026-12-20",
+     "kilde": "https://nrgi.dk/privat/stroem/"
     },
     {
      "navn": "NRGi Time Klimatilvalg",
@@ -462,7 +512,8 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 560,
      "aarspris_4000": 772,
-     "aarspris_8000": 1197
+     "aarspris_8000": 1197,
+     "tjekket": "2026-11-20"
     }
    ],
    "score": 4.2
@@ -486,7 +537,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 465,
      "aarspris_4000": 630,
-     "aarspris_8000": 959
+     "aarspris_8000": 959,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.dccenergi.dk/produkt/elaftale/"
     },
     {
      "navn": "Flex VE (vedvarende energi)",
@@ -497,7 +550,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 535,
      "aarspris_4000": 770,
-     "aarspris_8000": 1239
+     "aarspris_8000": 1239,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.dccenergi.dk/produkt/elaftale/"
     }
    ],
    "score": 4.6
@@ -521,7 +576,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 638,
      "aarspris_4000": 929,
-     "aarspris_8000": 1510
+     "aarspris_8000": 1510,
+     "tjekket": "2026-12-20",
+     "kilde": "https://el.verdo.com/elaftale/privat-variabel-pris-vest-12-mdr/p-3012"
     }
    ],
    "score": 2.8
@@ -545,7 +602,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 708,
      "aarspris_4000": 708,
-     "aarspris_8000": 708
+     "aarspris_8000": 708,
+     "tjekket": "2026-12-20",
+     "kilde": "https://clever.dk/clever-power/"
     }
    ],
    "score": 4.5
@@ -569,7 +628,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 694,
      "aarspris_4000": 842,
-     "aarspris_8000": 1139
+     "aarspris_8000": 1139,
+     "tjekket": "2026-12-20",
+     "kilde": "https://karnfull.dk/priser/"
     }
    ],
    "score": 3.1
@@ -602,7 +663,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 468,
      "aarspris_4000": 468,
-     "aarspris_8000": 708
+     "aarspris_8000": 708,
+     "tjekket": "2026-12-20",
+     "kilde": "https://sefenergi.dk/privat/el/el-aftaler/bareel/"
     },
     {
      "navn": "TimeEl",
@@ -613,7 +676,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 438,
      "aarspris_4000": 648,
-     "aarspris_8000": 1068
+     "aarspris_8000": 1068,
+     "tjekket": "2026-12-20",
+     "kilde": "https://sefenergi.dk/privat/el/el-aftaler/"
     },
     {
      "navn": "MereEndEl",
@@ -624,7 +689,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 558,
      "aarspris_4000": 768,
-     "aarspris_8000": 1188
+     "aarspris_8000": 1188,
+     "tjekket": "2026-12-20",
+     "kilde": "https://sefenergi.dk/privat/el/el-aftaler/"
     }
    ],
    "score": 6.3
@@ -648,7 +715,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 484,
      "aarspris_4000": 644,
-     "aarspris_8000": 964
+     "aarspris_8000": 964,
+     "tjekket": "2026-12-20",
+     "kilde": "https://looad.dk/pages/generelle-priser-og-gebyrer"
     }
    ],
    "score": 4.9
@@ -672,7 +741,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 624,
      "aarspris_4000": 804,
-     "aarspris_8000": 1164
+     "aarspris_8000": 1164,
+     "tjekket": "2026-12-20",
+     "kilde": "https://evdk.dk/pages/generelle-priser-og-gebyrer"
     }
    ],
    "score": 3.6
@@ -696,7 +767,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 928,
      "aarspris_4000": 1508,
-     "aarspris_8000": 2668
+     "aarspris_8000": 2668,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.cheapenergy.dk/privat/"
     }
    ],
    "score": 2.4
@@ -720,7 +793,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 528,
      "aarspris_4000": 768,
-     "aarspris_8000": 1248
+     "aarspris_8000": 1248,
+     "tjekket": "2026-12-20",
+     "kilde": "https://greenbow.dk/elpriser"
     }
    ],
    "score": 2.7
@@ -744,7 +819,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 100,
      "aarspris_4000": 200,
-     "aarspris_8000": 400
+     "aarspris_8000": 400,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.vindstoed.dk/elaftaler"
     },
     {
      "navn": "VE Flex",
@@ -755,7 +832,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 140,
      "aarspris_4000": 280,
-     "aarspris_8000": 560
+     "aarspris_8000": 560,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.vindstoed.dk/elaftaler"
     },
     {
      "navn": "TimeEl",
@@ -766,7 +845,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 1448,
      "aarspris_4000": 2428,
-     "aarspris_8000": 4388
+     "aarspris_8000": 4388,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.vindstoed.dk/elaftaler"
     }
    ],
    "score": 7.7
@@ -790,7 +871,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 456,
      "aarspris_4000": 656,
-     "aarspris_8000": 1056
+     "aarspris_8000": 1056,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.energifyn.dk/privat/el/spotel/"
     },
     {
      "navn": "FynskSupportEl",
@@ -801,7 +884,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 456,
      "aarspris_4000": 656,
-     "aarspris_8000": 1056
+     "aarspris_8000": 1056,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.energifyn.dk/privat/el/fynsksupportel/"
     }
    ],
    "score": 4.6
@@ -825,7 +910,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 365,
      "aarspris_4000": 490,
-     "aarspris_8000": 740
+     "aarspris_8000": 740,
+     "tjekket": "2026-12-20",
+     "kilde": "https://beof.dk/vores-el/priser-og-gebyrer/"
     },
     {
      "navn": "TimeEnergi med bornholmsk strøm",
@@ -836,7 +923,9 @@
      "gebyr_oere_kwh": 3.75,
      "aarspris_2000": 440,
      "aarspris_4000": 640,
-     "aarspris_8000": 1040
+     "aarspris_8000": 1040,
+     "tjekket": "2026-12-20",
+     "kilde": "https://beof.dk/vores-el/priser-og-gebyrer/"
     }
    ],
    "score": 5.4
@@ -860,7 +949,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 350,
      "aarspris_4000": 490,
-     "aarspris_8000": 770
+     "aarspris_8000": 770,
+     "tjekket": "2026-12-20",
+     "kilde": "https://samstrom.dk/produkter/ren-spot/"
     },
     {
      "navn": "REN SPAR",
@@ -871,7 +962,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 480,
      "aarspris_4000": 480,
-     "aarspris_8000": 480
+     "aarspris_8000": 480,
+     "tjekket": "2026-12-20",
+     "kilde": "https://samstrom.dk/produkter/ren-spar/"
     },
     {
      "navn": "REN SPOT Grøn Profil",
@@ -882,7 +975,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 410,
      "aarspris_4000": 610,
-     "aarspris_8000": 1010
+     "aarspris_8000": 1010,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.samstrom.dk/produkter/"
     },
     {
      "navn": "REN SPAR Grøn Profil",
@@ -893,7 +988,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 540,
      "aarspris_4000": 600,
-     "aarspris_8000": 720
+     "aarspris_8000": 720,
+     "tjekket": "2026-12-20",
+     "kilde": "https://www.samstrom.dk/produkter/"
     }
    ],
    "score": 6.5
@@ -917,7 +1014,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 430,
      "aarspris_4000": 680,
-     "aarspris_8000": 1180
+     "aarspris_8000": 1180,
+     "tjekket": "2026-12-20",
+     "kilde": "https://skenergi.dk/el/"
     },
     {
      "navn": "EnergiSK Support",
@@ -928,7 +1027,9 @@
      "gebyr_oere_kwh": 0,
      "aarspris_2000": 430,
      "aarspris_4000": 680,
-     "aarspris_8000": 1180
+     "aarspris_8000": 1180,
+     "tjekket": "2026-12-20",
+     "kilde": "https://skenergi.dk/el/"
     }
    ],
    "score": 4.8
