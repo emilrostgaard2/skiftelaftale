@@ -1504,3 +1504,11 @@ h1,h2,h3{letter-spacing:-.02em}h1{font-weight:800}
 .st-liste li:has(input:checked){background:var(--gb-lys);border-color:#b9d8c9}
 .st-dato{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:10px 0}
 .st-dato label{font-weight:600}.st-dato input{min-height:46px;padding:8px 12px;border:1.5px solid var(--v2-felt);border-radius:10px;font:inherit}
+/* v51: prisvagt */
+.pv-form{background:#fff;border:1px solid var(--v2-kant);border-radius:20px;padding:22px 24px;margin:18px 0 28px;max-width:560px}
+.pv-felt{margin:0 0 14px}.pv-felt label{display:block;font-weight:600;margin-bottom:4px}
+.pv-felt select,.pv-felt input{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--v2-felt);border-radius:10px;font:inherit;background:#fff}
+.pv-samtykke label{display:block;position:relative;padding-left:34px;font-size:.95rem;color:var(--graa);cursor:pointer}
+.pv-samtykke input{position:absolute;left:0;top:3px;width:22px;height:22px;accent-color:var(--gb)}
+.pv-skjul{position:absolute;left:-9999px;height:0;overflow:hidden}
+.pv-svar{margin:0;font-weight:600;color:#a3260f}.pv-svar.ok{color:var(--gb)}.pv-svar:empty{display:none}

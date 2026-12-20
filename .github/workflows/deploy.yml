@@ -61,6 +61,11 @@ jobs:
             .env*
             **/.DS_Store
 
+      # Prisvagten: sender mail til tilmeldte, hvis prisdata har ændret sig siden sidste kørsel. Gør intet, hvis intet er ændret.
+      - name: Kør prisvagten
+        if: success()
+        run: curl -fsS --max-time 60 "https://skiftelaftale.dk/data/prisvagt.php?h=koer" || echo "Prisvagten svarede ikke"
+
       # Fortæller Bing m.fl., at siderne er opdateret (IndexNow). Ved upload og manuel kørsel sendes alle adresser, ved den daglige kørsel kun elpris-siderne.
       - name: Giv søgemaskinerne besked
         if: success()
