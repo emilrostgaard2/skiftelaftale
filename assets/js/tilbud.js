@@ -2,6 +2,7 @@
 (function () {
   // Tilbud, vi selv har aflæst hos selskaberne. Udløbne tilbud vises ikke.
   var T = [
+    { slug: 'norlys', navn: 'Norlys', logo: 'norlys.webp', kort: '600 kr. i velkomstrabat hos Norlys', knap: 'Få 600 kr. i rabat', vilk: '100 kr. om måneden i 6 måneder. Gælder nye elkunder til 28. december 2026', slut: '2026-12-28' },
     { slug: 'ok', navn: 'OK', logo: 'ok.webp', kort: '500 kr. i velkomstrabat hos OK', knap: 'Få 500 kr. i rabat', vilk: 'Gælder nye elkunder til 16. marts 2027', slut: '2027-03-16' },
     { slug: 'aura', navn: 'AURA', logo: 'aura.png', kort: '500 kr. i velkomstrabat hos AURA', knap: 'Få 500 kr. i rabat', vilk: 'Gælder nye elkunder til 7. januar 2027', slut: '2027-01-07' }
   ];

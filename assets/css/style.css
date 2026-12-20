@@ -1353,3 +1353,6 @@ a.tb-top .tb-v{color:#bfd9cf!important}
 .ai-maerke{display:inline-block;font-size:.8rem;color:var(--nat-2)}
 /* v46: tabeller i anmeldelser passer i bredden på computer */
 @media (min-width:901px){.prosa .tabel-rul table.stak{font-size:.93rem}.prosa .tabel-rul table.stak th,.prosa .tabel-rul table.stak td{padding-left:8px;padding-right:8px}}
+/* v47: velkomsttilbud tilpasser sig antal aktive tilbud */
+@media(min-width:761px){.vt-g{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}}
+.vt-k[hidden]{display:none}
