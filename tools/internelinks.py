@@ -43,6 +43,12 @@ def tilfoej(sti, links, overskrift='Se også'):
     t = open(f).read(); a = t.find('<main'); b = t.find('</main>'); main = t[a:b]
     nye = [(m, x) for m, x in links if m != sti and os.path.exists((m.strip('/') + '/index.html')) and not har(main, sti, m)]
     if not nye: return 0
+    # loft: højst 8 punkter i 'Læs også' og 5 i 'Se også', så listerne ikke vokser
+    gl = re.findall(r'<h2[^>]*>(Læs også|Se også|Næste skridt)</h2>\s*<ul>(.*?)</ul>', main, re.S)
+    if gl:
+        plads = (8 if gl[-1][0] == 'Læs også' else 5) - gl[-1][1].count('<li>')
+        nye = nye[:max(0, plads)]
+        if not nye: return 0
     li = ''.join('<li><a href="%s">%s</a></li>' % (rel(sti, m), x) for m, x in nye)
     m = list(re.finditer(r'<h2[^>]*>(Læs også|Se også)</h2>\s*<ul>(.*?)</ul>', main, re.S))
     if m:
