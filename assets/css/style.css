@@ -1689,3 +1689,46 @@ h1,h2,h3{letter-spacing:-.02em}h1{font-weight:800}
 @media (prefers-reduced-motion:reduce){.an-b i{transition:none}}
 @media (max-width:640px){.an-vs{padding:22px 18px}.an-soj{padding:16px 14px}.an-r{grid-template-columns:1fr auto}.an-n{grid-column:1/-1}.an-p{min-width:0}}
 .se-ogsaa{margin-top:34px;margin-bottom:10px}.se-ogsaa h2{margin-top:0}
+/* v59: prisloft */
+/* blog/variabel-pris-med-prisloft: modul "Hvornår betaler prisloftet sig hjem?" (bygger oven på .kd) og figur */
+.pl{padding-bottom:22px}
+.pl .kd-top h2{margin:0;border:0;padding:0;font-size:clamp(1.2rem,2.6vw,1.5rem)}
+.pl .kd-valg button{min-height:44px;white-space:nowrap}
+.pl .mk-led{margin:14px 0 16px;color:var(--nat-2)}
+.pl-sky{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pl-s{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:end;background:#FAFCFB;border:1px solid var(--kant);border-radius:16px;padding:14px 16px 12px}
+.pl-s label{font:700 .98rem/1.3 var(--display);color:var(--nat)}
+.pl-s output{font:800 1.35rem/1 var(--display);color:var(--gb);white-space:nowrap}
+.pl-s input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:#0B5D45;cursor:pointer}
+.pl-s small{grid-column:1/-1;font-size:.88rem;line-height:1.35;color:var(--nat-3);min-height:2.7em}
+.pl-rk{display:grid;gap:12px;margin:20px 0 4px}
+.pl-r{display:grid;grid-template-columns:150px 1fr 104px;gap:14px;align-items:center}
+.pl-n{font:800 1.02rem/1.2 var(--display);color:var(--nat)}
+.pl-n small{display:block;font:400 .85rem/1.3 "Source Sans 3",system-ui,sans-serif;color:var(--nat-3)}
+.pl-b{height:36px;background:var(--gb-lys);border-radius:10px;overflow:hidden}
+.pl-b span{display:block;height:100%;border-radius:10px;transition:width .3s}
+.pl-r.koster .pl-b span{background:#E0661A}
+.pl-r.sparer .pl-b span{background:#0B5D45}
+.pl-v{text-align:right;font:800 1.2rem var(--display);color:var(--nat);white-space:nowrap}
+.pl-dom{margin:16px 0 0;padding:14px 18px;border-radius:14px;background:var(--gb-lys);font-size:1.05rem;color:var(--nat)}
+.pl-dom b{font:800 1.25rem/1.25 var(--display);display:block}
+.pl-dom.minus{background:#FDF1E8}
+.pl-dom.minus b{color:#8f3a08}
+.pl-dom.plus b{color:var(--gb)}
+.pl-nul{margin:10px 2px 0;color:var(--nat-2);font-size:.98rem}
+.pl-fig{margin:22px 0 26px;max-width:780px;background:#fff;border:1px solid var(--kant);border-radius:20px;padding:18px 18px 14px}
+.pl-fig svg{display:block;width:100%;height:auto;font-family:"Source Sans 3",system-ui,sans-serif;font-size:11px}
+.pl-fig figcaption{font-size:.92rem;line-height:1.45;color:var(--nat-2);margin-top:10px}
+.pl-fig .ai-maerke{margin-right:6px}
+.prosa table.stak th small{font-weight:400;color:var(--nat-3)}
+@media (max-width:700px){
+.pl-sky{grid-template-columns:1fr}
+.pl-s small{min-height:0}
+.pl-r{grid-template-columns:1fr auto;gap:4px 10px}
+.pl-b{grid-column:1/-1;grid-row:2;height:28px}
+.pl-v{font-size:1.1rem}
+.pl-fig{padding:12px 10px 12px;border-radius:16px}
+.pl-fig svg{font-size:16px}
+.pl .kd-valg{display:flex}
+.pl .kd-valg button{flex:1;padding:9px 4px;font-size:.86rem}
+}
