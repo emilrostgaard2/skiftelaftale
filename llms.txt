@@ -126,6 +126,7 @@ Tal må citeres med kildeangivelsen "Kilde: SkiftElaftale.dk" og link. Kontakt: 
 - [kWh-pris i alt](https://skiftelaftale.dk/kwh-pris/): hele elregningen (spotpris, nettarif, afgifter, moms og elselskabets tillæg) efter postnummer
 
 ## Blog
+- [Sådan læser du din elregning, linje for linje](https://skiftelaftale.dk/blog/saadan-laeser-du-din-elregning/): Eksempel på en elregning for et parcelhus, forklaret linje for linje: spotpris, tillæg, abonnement, nettarif, Energinets tariffer, elafgift og moms. Med ordliste og tjekliste.
 - [Variabel pris med prisloft: er det pengene værd?](https://skiftelaftale.dk/blog/variabel-pris-med-prisloft/): Hvad et prisloft på el koster ekstra om året ved 2.000, 4.000 og 8.000 kWh, hvornår det tjener sig hjem, og hvad loftet ikke dækker. Med beregner.
 - [Hvad koster en opvask i opvaskemaskinen?](https://skiftelaftale.dk/blog/opvaskemaskine-stroemforbrug/): En opvask koster ca. 1,46 til 2,54 kr. i strøm efter energimærke. Se eco-program, pris om natten og opvask i hånden mod maskine.
 - [Hvad koster 100 watt i timen?](https://skiftelaftale.dk/blog/hvad-koster-100-watt-i-timen/): 100 watt i en time er 0,1 kWh og koster ca. 27 øre ved 2,70 kr. pr. kWh. Formel fra watt til kWh til kroner og tabel for 10 til 2.000 watt.
