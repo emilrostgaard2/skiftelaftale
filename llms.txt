@@ -19,6 +19,7 @@
 - [Prisindeks](https://skiftelaftale.dk/prisindeks/): månedlig tidsserie, CSV, CC BY 4.0
 - [Skift elselskab](https://skiftelaftale.dk/skift-elselskab/): guide i 5 trin
 - [Skiftetjek](https://skiftelaftale.dk/skiftetjek/): tjekliste efter et skifte med påmindelse til kalenderen
+- [Hvad koster el om måneden?](https://skiftelaftale.dk/hvad-koster-el-om-maaneden/): elregning pr. måned efter bolig og forbrug, med beregner
 - [Prisvagt](https://skiftelaftale.dk/prisvagt/): gratis mail, når et elselskab ændrer tillæg, abonnement eller gebyrer
 - [Prishistorik](https://skiftelaftale.dk/prishistorik/): pris pr. selskab ved hver kontrol, også som JSON
 - [Små og lokale elselskaber](https://skiftelaftale.dk/flere-elselskaber/): priser hos 9 mindre selskaber uden for hovedlisten
