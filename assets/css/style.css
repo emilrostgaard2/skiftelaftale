@@ -1637,3 +1637,34 @@ h1,h2,h3{letter-spacing:-.02em}h1{font-weight:800}
 .mk-paavirk .knap{width:100%}
 }
 .mk .kd-valg button{min-height:44px}
+/* v56: grøn strøm */
+/* groen-stroem: merpris-modul (bruger .kd, .kd-top, .kd-valg, .kd-sum fra style.css) */
+.gs{padding-bottom:22px}
+.gs .kd-valg button{min-height:44px;white-space:nowrap}
+.gs-liste{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--kant)}
+.gs-liste li{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 124px;gap:6px 18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--kant);margin:0}
+.gs-liste li:hover{background:#FAFCFB}
+.gs-n{min-width:0}
+.gs-n a{font:700 1.02rem var(--display);color:var(--nat);text-decoration:none}
+.gs-n a:hover{text-decoration:underline}
+.gs-n small{display:block;font-size:.88rem;color:var(--nat-3);margin-top:1px;overflow-wrap:anywhere}
+.gs-s{display:block;height:22px;background:var(--gb-lys);border-radius:4px;overflow:hidden}
+.gs-s i{display:block;height:100%;min-width:4px;background:var(--gb);border-radius:0 4px 4px 0;transition:width .35s}
+.gs-v{font:800 1.08rem var(--display);color:var(--nat);text-align:right;white-space:nowrap}
+.gs-v small{display:block;font:400 .82rem "Source Sans 3",system-ui,sans-serif;color:var(--nat-3)}
+.gs-skala{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 124px;gap:0 18px;font-size:.82rem;color:var(--nat-3);margin:6px 0 12px}
+.gs-skala span:first-child{grid-column:2;grid-row:1;justify-self:start}
+.gs-skala span:last-child{grid-column:2;grid-row:1;justify-self:end}
+.gs-note{margin:0 0 16px}
+.gs-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0}
+.gs-cta .knap{min-height:44px}
+.gs-cta span{color:var(--nat-2);font-size:.98rem}
+@media (max-width:640px){
+.gs .kd-valg button{padding:9px 4px;font-size:.86rem}
+.gs-liste li{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0}
+.gs-s{grid-column:1 / -1;grid-row:2;height:16px}
+.gs-v{grid-column:2;grid-row:1}
+.gs-skala{display:flex;justify-content:space-between}
+.gs-cta .knap{width:100%;text-align:center;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.gs-s i{transition:none}}
