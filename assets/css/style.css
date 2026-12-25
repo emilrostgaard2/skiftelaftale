@@ -1586,3 +1586,18 @@ h1,h2,h3{letter-spacing:-.02em}h1{font-weight:800}
 @media(max-width:760px){.kd{padding:20px 18px 6px;border-radius:20px}.kd-fold{margin:0 -18px}.kd-fold summary{padding:14px 18px;gap:10px;grid-template-columns:14px 1fr auto 26px}.kd-ind{padding:2px 18px 18px}.kd-bar{height:36px}.kd-valg{width:100%}.kd-valg button{flex:1;padding:9px 8px}
 .fp{padding:22px 18px}.fp-linje{grid-template-columns:1fr;gap:0}.fp-linje::before{left:17px;right:auto;top:10px;bottom:30px;width:3px;height:auto}.fp-linje li{padding:0 0 22px 52px}.fold summary{padding:15px 16px}.fold .fo-i{padding:0 16px 18px}}
 @media(max-width:760px){.kd-n small:not(.kd-spar){display:none}.kd-fold summary{min-height:56px}.kd-v small{font-size:.76rem}}
+/* v54: vask efter temperatur */
+.vt h3{margin:0;font-size:clamp(1.15rem,2.4vw,1.35rem)}
+.vt{padding-bottom:22px}
+.vt-rk{display:grid;gap:14px;margin:20px 0 6px}
+.vt-r{display:grid;grid-template-columns:86px 1fr 150px;gap:14px;align-items:center}
+.vt-g{font:800 1.25rem var(--display);color:var(--nat)}
+.vt-g small{display:block;font:400 .85rem "Source Sans 3",system-ui,sans-serif;color:var(--nat-3)}
+.vt-b{height:34px;background:var(--gb-lys);border-radius:10px;overflow:hidden}
+.vt-b span{display:block;height:100%;border-radius:10px;background:#3F9A7C;transition:width .35s}
+.vt-r.lav .vt-b span{background:#9CCDBB}.vt-r.hoj .vt-b span{background:#E0661A}
+.vt-p{text-align:right;font:800 1.2rem var(--display);color:var(--nat);white-space:nowrap}
+.vt-p small{display:block;font:400 .85rem "Source Sans 3",system-ui,sans-serif;color:var(--nat-3)}
+.vt-spar{margin:16px 0 0;padding:12px 16px;background:var(--gb-lys);border-radius:12px;font-size:1rem}
+@media(max-width:760px){.vt-r{grid-template-columns:62px 1fr 104px;gap:10px}.vt-g{font-size:1.1rem}.vt-p{font-size:1.05rem}.vt-b{height:28px}.vt .kd-valg{display:flex}.vt .kd-valg button{font-size:.84rem;padding:9px 6px}}
+@media(max-width:760px){.vt-g small{display:none}}
