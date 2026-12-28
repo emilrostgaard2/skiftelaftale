@@ -1883,3 +1883,23 @@ h1,h2,h3{letter-spacing:-.02em}h1{font-weight:800}
   .er-mini { padding:14px 14px 12px }
 }
 @media (prefers-reduced-motion:reduce){ .er-l,.er-l summary::after { transition:none } }
+
+/* v61 ladeboks-pris: køb eller leje (bruger .kd, .kd-top, .kd-valg, .kd-sum) */
+.lb-led{color:var(--nat-2);margin:6px 0 0}
+.lb .kd-valg button{min-height:44px}
+.lb-liste{list-style:none;margin:6px 0 14px;padding:0;counter-reset:none}
+.lb-liste li{display:grid;grid-template-columns:minmax(150px,1.1fr) 1.4fr auto;gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--kant);margin:0}
+.lb-liste li::before{content:none}
+.lb-n{font:700 1rem var(--display);color:var(--nat)}
+.lb-n small{display:block;font:400 .84rem/1.3 var(--tekst,inherit);color:var(--nat-2);margin-top:2px}
+.lb-b{display:block;height:22px;background:var(--gb-lys);border-radius:999px;overflow:hidden}
+.lb-b i{display:block;height:100%;background:#9CC7B6;border-radius:999px}
+.lb-p{font:800 1.08rem var(--display);color:var(--nat);white-space:nowrap;text-align:right;min-width:92px}
+.lb-liste .lb-1 .lb-b i{background:var(--gb)}
+.lb-liste .lb-1 .lb-p{color:var(--gb)}
+.lb .kd-sum span span{font-weight:700;color:var(--nat)}
+.lb-tabel td,.lb-tabel th{vertical-align:top}
+@media(max-width:760px){.lb-liste li{grid-template-columns:1fr auto;gap:4px 10px}.lb-b{grid-column:1/-1;order:3;height:14px}.lb .kd-valg{display:flex}}
+.lb-tabel .lb-kn{vertical-align:middle;text-align:right;white-space:nowrap}
+.lb-knap{padding:10px 14px;font-size:.92rem;min-height:44px}
+@media(max-width:760px){.lb-tabel .lb-kn{text-align:left}.lb-tabel .lb-kn::before{content:none}.lb-knap{width:100%}}

@@ -103,6 +103,7 @@
 
 - [Elselskab uden abonnement](https://skiftelaftale.dk/elselskab-uden-abonnement/)
 - [Elselskab uden binding](https://skiftelaftale.dk/elselskab-uden-binding/)
+- [Ladeboks pris](https://skiftelaftale.dk/ladeboks-pris/): pris på køb, leje og installation af ladeboks hos fem udbydere, og kravet fra 1. januar 2027
 - [Billigste el til elbil](https://skiftelaftale.dk/el-til-elbil/)
 - [El til varmepumpe](https://skiftelaftale.dk/el-til-varmepumpe/)
 - [Fastpris eller variabel](https://skiftelaftale.dk/fastpris-eller-variabel/)
