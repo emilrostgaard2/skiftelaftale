@@ -1,7 +1,7 @@
 {
  "kilde": "SkiftElaftale.dk",
  "licens": "CC BY 4.0",
- "tjekket": "2026-12-20",
+ "tjekket": "2026-12-29",
  "note": "Priser inkl. moms. tillaeg_oere = øre/kWh oven i spotpris. abo_kr_md = kr./md. gebyr_kr_aar = faste gebyrer ved billigste betalingsmåde.",
  "selskaber": [
   {
@@ -64,27 +64,40 @@
     {
      "navn": "enkel kvartal",
      "tillaeg_oere": 0,
-     "abo_kr_md": 18,
+     "abo_kr_md": 24,
      "trin": null,
-     "gebyr_kr_aar": 0,
+     "gebyr_kr_aar": 28,
      "gebyr_oere_kwh": 0,
-     "aarspris_2000": 216,
-     "aarspris_4000": 216,
-     "aarspris_8000": 216,
-     "tjekket": "2026-12-20",
+     "aarspris_2000": 316,
+     "aarspris_4000": 316,
+     "aarspris_8000": 316,
+     "tjekket": "2026-12-29",
      "kilde": "https://enkelenergi.dk/elaftale"
     },
     {
-     "navn": "enkel strøm",
-     "tillaeg_oere": 2,
+     "navn": "enkel strøm, månedlig aconto",
+     "tillaeg_oere": 0,
      "abo_kr_md": 28,
      "trin": null,
-     "gebyr_kr_aar": 0,
+     "gebyr_kr_aar": 84,
      "gebyr_oere_kwh": 0,
-     "aarspris_2000": 376,
-     "aarspris_4000": 416,
-     "aarspris_8000": 496,
-     "tjekket": "2026-12-20",
+     "aarspris_2000": 420,
+     "aarspris_4000": 420,
+     "aarspris_8000": 420,
+     "tjekket": "2026-12-29",
+     "kilde": "https://enkelenergi.dk/elaftale"
+    },
+    {
+     "navn": "enkel strøm, forbrugsafregning",
+     "tillaeg_oere": 5,
+     "abo_kr_md": 28,
+     "trin": null,
+     "gebyr_kr_aar": 84,
+     "gebyr_oere_kwh": 0,
+     "aarspris_2000": 520,
+     "aarspris_4000": 620,
+     "aarspris_8000": 820,
+     "tjekket": "2026-12-29",
      "kilde": "https://enkelenergi.dk/elaftale"
     },
     {
@@ -92,16 +105,16 @@
      "tillaeg_oere": 0,
      "abo_kr_md": 48,
      "trin": null,
-     "gebyr_kr_aar": 0,
+     "gebyr_kr_aar": 84,
      "gebyr_oere_kwh": 0,
-     "aarspris_2000": 576,
-     "aarspris_4000": 576,
-     "aarspris_8000": 576,
-     "tjekket": "2026-12-20",
+     "aarspris_2000": 660,
+     "aarspris_4000": 660,
+     "aarspris_8000": 660,
+     "tjekket": "2026-12-29",
      "kilde": "https://enkelenergi.dk/elaftale"
     }
    ],
-   "score": 7.8
+   "score": 7.0
   },
   {
    "navn": "Gasel",

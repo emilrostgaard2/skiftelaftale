@@ -4,9 +4,9 @@
 
 ## Nøgletal (20. november 2026)
 
-- Billigst ved 2.000 og 4.000 kWh: Vindstød BasisVind (100 og 200 kr. om året til elselskabet). Billigst ved 8.000 kWh: Enkel Energi (216 kr.).
+- Billigst ved 2.000 og 4.000 kWh: Vindstød BasisVind (100 og 200 kr. om året til elselskabet). Billigst ved 8.000 kWh: Enkel Energi (316 kr.).
 - Forskel på billigste og dyreste aftale ved 4.000 kWh: 1.308 kr. om året
-- Gennemsnitligt tillæg: 7,1 øre/kWh. Gennemsnitligt abonnement: 26,42 kr./md. (10. december 2026)
+- Gennemsnitligt tillæg: 7,1 øre/kWh. Gennemsnitligt abonnement: 26,65 kr./md. (29. december 2026)
 - Elafgift 2026 og 2027: 0,8 øre/kWh ekskl. moms (1 øre inkl. moms).
 - Mest tilfredse elkunder (EPSI 2026): go'energi (76,9 point), derefter OK (76,4) og SEF Energi.
 
@@ -49,8 +49,8 @@
 
 - [Vindstød](https://skiftelaftale.dk/elselskaber/vindstoed/): 200 kr. om året ved 4.000 kWh, score 7,7/10
 - [Altid Energi](https://skiftelaftale.dk/elselskaber/altid-energi/): 216 kr. om året ved 4.000 kWh, score 7,9/10
-- [Enkel Energi](https://skiftelaftale.dk/elselskaber/enkel-energi/): 216 kr. om året ved 4.000 kWh, score 7,8/10
 - [Gasel](https://skiftelaftale.dk/elselskaber/gasel/): 289 kr. om året ved 4.000 kWh, score 8,1/10
+- [Enkel Energi](https://skiftelaftale.dk/elselskaber/enkel-energi/): 316 kr. om året ved 4.000 kWh, score 7,0/10
 - [SEF Energi](https://skiftelaftale.dk/elselskaber/sef-energi/): 468 kr. om året ved 4.000 kWh, score 6,3/10
 - [go'energi](https://skiftelaftale.dk/elselskaber/go-energi/): 480 kr. om året ved 4.000 kWh, score 6,5/10
 - [Samstrøm](https://skiftelaftale.dk/elselskaber/samstroem/): 480 kr. om året ved 4.000 kWh, score 6,5/10
