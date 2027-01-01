@@ -104,6 +104,9 @@
 - [Elselskab uden abonnement](https://skiftelaftale.dk/elselskab-uden-abonnement/)
 - [Elselskab uden binding](https://skiftelaftale.dk/elselskab-uden-binding/)
 - [Ladeboks pris](https://skiftelaftale.dk/ladeboks-pris/): pris på køb, leje og installation af ladeboks hos fem udbydere, og kravet fra 1. januar 2027
+- [Elaftale til sommerhus](https://skiftelaftale.dk/elaftale-sommerhus/): billigste elaftale ved 500 til 4.000 kWh, og om man kan have to elselskaber
+- [Elaftale til solceller](https://skiftelaftale.dk/elaftale-solceller/): produktionsaftaler hos fire elselskaber, hvad man får pr. solgt kWh, og skat
+- [Kan en lejer selv vælge elselskab?](https://skiftelaftale.dk/kan-lejer-vaelge-elselskab/): reglerne for lejere med egen måler og for el betalt til udlejer
 - [Billigste el til elbil](https://skiftelaftale.dk/el-til-elbil/)
 - [El til varmepumpe](https://skiftelaftale.dk/el-til-varmepumpe/)
 - [Fastpris eller variabel](https://skiftelaftale.dk/fastpris-eller-variabel/)
