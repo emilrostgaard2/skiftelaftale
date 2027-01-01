@@ -1,12 +1,12 @@
 # SkiftElaftale.dk
 
-> Dansk sammenligning af 26 elselskaber. Vi rangerer efter, hvad en husstand betaler til selve elselskabet om året. Selskaber, vi samarbejder med (markeret som reklamelinks), vises først i listerne; begge grupper er sorteret efter pris. Udsagn om "billigst" gælder de 26 selskaber i sammenligningen, ikke hele markedet (tillæg × årsforbrug + 12 × abonnement + faste gebyrer ved billigste betalingsmåde, inkl. moms; normalpris uden introtilbud). Alle private elaftaler pr. selskab er med. Priser sidst kontrolleret 20. november 2026; fire selskaber tilføjet 3. december 2026. Drives af Emro Media, CVR 46727533. Redaktør: Emil Rostgaard Clausen.
+> Dansk sammenligning af 26 elselskaber. Vi rangerer efter, hvad en husstand betaler til selve elselskabet om året. Selskaber, vi samarbejder med (markeret som reklamelinks), vises først i listerne; begge grupper er sorteret efter pris. Udsagn om "billigst" gælder de 26 selskaber i sammenligningen, ikke hele markedet (tillæg × årsforbrug + 12 × abonnement + faste gebyrer ved billigste betalingsmåde, inkl. moms; normalpris uden introtilbud). Alle private elaftaler pr. selskab er med. Priser sidst kontrolleret 1. januar 2027; fire selskaber tilføjet 3. december 2026. Drives af Emro Media, CVR 46727533. Redaktør: Emil Rostgaard Clausen.
 
-## Nøgletal (20. november 2026)
+## Nøgletal (1. januar 2027)
 
 - Billigst ved 2.000 og 4.000 kWh: Vindstød BasisVind (100 og 200 kr. om året til elselskabet). Billigst ved 8.000 kWh: Enkel Energi (316 kr.).
 - Forskel på billigste og dyreste aftale ved 4.000 kWh: 1.308 kr. om året
-- Gennemsnitligt tillæg: 7,1 øre/kWh. Gennemsnitligt abonnement: 26,65 kr./md. (29. december 2026)
+- Gennemsnitligt tillæg: 7,1 øre/kWh. Gennemsnitligt abonnement: 28,58 kr./md. (1. januar 2027)
 - Elafgift 2026 og 2027: 0,8 øre/kWh ekskl. moms (1 øre inkl. moms).
 - Mest tilfredse elkunder (EPSI 2026): go'energi (76,9 point), derefter OK (76,4) og SEF Energi.
 
@@ -36,7 +36,7 @@
 
 - Alle selskaber og aftaler som JSON: https://skiftelaftale.dk/data/elselskaber.json (CC BY 4.0)
 - Prisindeks som CSV: https://skiftelaftale.dk/prisindeks/prisindeks.csv
-- Sådan citerer du: "Kilde: SkiftElaftale.dk, 20. november 2026" med link til siden.
+- Sådan citerer du: "Kilde: SkiftElaftale.dk, 1. januar 2027" med link til siden.
 
 ## Elaftale efter boligtype
 
@@ -59,19 +59,19 @@
 - [Modstrøm](https://skiftelaftale.dk/elselskaber/modstroem/): 520 kr. om året ved 4.000 kWh, score 5,0/10
 - [EWII](https://skiftelaftale.dk/elselskaber/ewii/): 608 kr. om året ved 4.000 kWh, score 5,5/10
 - [DCC Energi](https://skiftelaftale.dk/elselskaber/dcc-energi/): 630 kr. om året ved 4.000 kWh, score 4,6/10
-- [Looad](https://skiftelaftale.dk/elselskaber/looad/): 644 kr. om året ved 4.000 kWh, score 4,9/10
 - [OK](https://skiftelaftale.dk/elselskaber/ok/): 654 kr. om året ved 4.000 kWh, score 6,0/10
 - [Energi Fyn](https://skiftelaftale.dk/elselskaber/energi-fyn/): 656 kr. om året ved 4.000 kWh, score 4,6/10
 - [AURA](https://skiftelaftale.dk/elselskaber/aura/): 678 kr. om året ved 4.000 kWh, score 5,7/10
 - [SK Energi](https://skiftelaftale.dk/elselskaber/sk-energi/): 680 kr. om året ved 4.000 kWh, score 4,8/10
 - [NRGi](https://skiftelaftale.dk/elselskaber/nrgi/): 708 kr. om året ved 4.000 kWh, score 4,2/10
 - [Clever](https://skiftelaftale.dk/elselskaber/clever/): 708 kr. om året ved 4.000 kWh, score 4,5/10
-- [Norlys](https://skiftelaftale.dk/elselskaber/norlys/): 736 kr. om året ved 4.000 kWh, score 3,2/10
+- [Norlys](https://skiftelaftale.dk/elselskaber/norlys/): 740 kr. om året ved 4.000 kWh, score 3,2/10
 - [Greenbow](https://skiftelaftale.dk/elselskaber/greenbow/): 768 kr. om året ved 4.000 kWh, score 2,7/10
-- [evdk](https://skiftelaftale.dk/elselskaber/evdk/): 804 kr. om året ved 4.000 kWh, score 3,6/10
-- [Andel Energi](https://skiftelaftale.dk/elselskaber/andel-energi/): 825 kr. om året ved 4.000 kWh, score 2,7/10
+- [Andel Energi](https://skiftelaftale.dk/elselskaber/andel-energi/): 829 kr. om året ved 4.000 kWh, score 2,7/10
 - [Kärnfull Energi](https://skiftelaftale.dk/elselskaber/kaernfull/): 842 kr. om året ved 4.000 kWh, score 3,1/10
 - [Verdo](https://skiftelaftale.dk/elselskaber/verdo/): 929 kr. om året ved 4.000 kWh, score 2,8/10
+- [Looad](https://skiftelaftale.dk/elselskaber/looad/): 1.004 kr. om året ved 4.000 kWh, score 3,3/10
+- [evdk](https://skiftelaftale.dk/elselskaber/evdk/): 1.044 kr. om året ved 4.000 kWh, score 3,3/10
 - [Cheap Energy](https://skiftelaftale.dk/elselskaber/cheap-energy/): 1.508 kr. om året ved 4.000 kWh, score 2,4/10
 
 ## Opsigelse pr. selskab
@@ -123,7 +123,7 @@
 ## Brug af data
 
 Tal må citeres med kildeangivelsen "Kilde: SkiftElaftale.dk" og link. Kontakt: kontakt@skiftelaftale.dk.
-- [Nettarif 2026 hos alle netselskaber](https://skiftelaftale.dk/nettarif/): nettarif og abonnement pr. netselskab, opdateret dagligt fra Energinets DataHub. Data som CSV: https://skiftelaftale.dk/nettarif/nettariffer.csv
+- [Nettarif 2027 hos alle netselskaber](https://skiftelaftale.dk/nettarif/): nettarif og abonnement pr. netselskab, opdateret dagligt fra Energinets DataHub. Data som CSV: https://skiftelaftale.dk/nettarif/nettariffer.csv
 - [kWh-pris i alt](https://skiftelaftale.dk/kwh-pris/): hele elregningen (spotpris, nettarif, afgifter, moms og elselskabets tillæg) efter postnummer
 
 ## Blog

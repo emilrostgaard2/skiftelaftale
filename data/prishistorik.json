@@ -5,7 +5,8 @@
  "kontroller": [
   "2026-10-22",
   "2026-11-20",
-  "2026-12-20"
+  "2026-12-20",
+  "2027-01-01"
  ],
  "selskaber": {
   "altid-energi": {
@@ -21,6 +22,10 @@
      "kr": 216
     },
     "2026-12-20": {
+     "aftale": "Strøm til indkøbspris",
+     "kr": 216
+    },
+    "2027-01-01": {
      "aftale": "Strøm til indkøbspris",
      "kr": 216
     }
@@ -41,6 +46,10 @@
     "2026-12-20": {
      "aftale": "enkel kvartal",
      "kr": 216
+    },
+    "2027-01-01": {
+     "aftale": "enkel kvartal",
+     "kr": 316
     }
    }
   },
@@ -57,6 +66,10 @@
      "kr": 289
     },
     "2026-12-20": {
+     "aftale": "El til børspris",
+     "kr": 289
+    },
+    "2027-01-01": {
      "aftale": "El til børspris",
      "kr": 289
     }
@@ -77,6 +90,10 @@
     "2026-12-20": {
      "aftale": "EnkEL",
      "kr": 520
+    },
+    "2027-01-01": {
+     "aftale": "EnkEL",
+     "kr": 520
     }
    }
   },
@@ -93,6 +110,10 @@
      "kr": 480
     },
     "2026-12-20": {
+     "aftale": "go'kvartal energi",
+     "kr": 480
+    },
+    "2027-01-01": {
      "aftale": "go'kvartal energi",
      "kr": 480
     }
@@ -113,6 +134,10 @@
     "2026-12-20": {
      "aftale": "Variabel Strøm, med aconto (kvartal forud)",
      "kr": 499
+    },
+    "2027-01-01": {
+     "aftale": "Variabel Strøm, med aconto (kvartal forud)",
+     "kr": 499
     }
    }
   },
@@ -129,6 +154,10 @@
      "kr": 678
     },
     "2026-12-20": {
+     "aftale": "AURA POWER",
+     "kr": 678
+    },
+    "2027-01-01": {
      "aftale": "AURA POWER",
      "kr": 678
     }
@@ -149,6 +178,10 @@
     "2026-12-20": {
      "aftale": "OK El Højt Forbrug",
      "kr": 654
+    },
+    "2027-01-01": {
+     "aftale": "OK El Højt Forbrug",
+     "kr": 654
     }
    }
   },
@@ -165,6 +198,10 @@
      "kr": 608
     },
     "2026-12-20": {
+     "aftale": "Plus El",
+     "kr": 608
+    },
+    "2027-01-01": {
      "aftale": "Plus El",
      "kr": 608
     }
@@ -185,6 +222,10 @@
     "2026-12-20": {
      "aftale": "FlexEl",
      "kr": 736
+    },
+    "2027-01-01": {
+     "aftale": "FlexEl",
+     "kr": 740
     }
    }
   },
@@ -203,6 +244,10 @@
     "2026-12-20": {
      "aftale": "FlexEnergi",
      "kr": 825
+    },
+    "2027-01-01": {
+     "aftale": "FlexEnergi",
+     "kr": 829
     }
    }
   },
@@ -219,6 +264,10 @@
      "kr": 708
     },
     "2026-12-20": {
+     "aftale": "NRGi Time",
+     "kr": 708
+    },
+    "2027-01-01": {
      "aftale": "NRGi Time",
      "kr": 708
     }
@@ -239,6 +288,10 @@
     "2026-12-20": {
      "aftale": "Flex",
      "kr": 630
+    },
+    "2027-01-01": {
+     "aftale": "Flex",
+     "kr": 630
     }
    }
   },
@@ -255,6 +308,10 @@
      "kr": 929
     },
     "2026-12-20": {
+     "aftale": "Variabel pris Vest (DK1)",
+     "kr": 929
+    },
+    "2027-01-01": {
      "aftale": "Variabel pris Vest (DK1)",
      "kr": 929
     }
@@ -275,6 +332,10 @@
     "2026-12-20": {
      "aftale": "Clever Power",
      "kr": 708
+    },
+    "2027-01-01": {
+     "aftale": "Clever Power",
+     "kr": 708
     }
    }
   },
@@ -291,6 +352,10 @@
      "kr": 842
     },
     "2026-12-20": {
+     "aftale": "Kärnfull Atomkraft",
+     "kr": 842
+    },
+    "2027-01-01": {
      "aftale": "Kärnfull Atomkraft",
      "kr": 842
     }
@@ -325,6 +390,10 @@
     "2026-12-20": {
      "aftale": "BareEl",
      "kr": 468
+    },
+    "2027-01-01": {
+     "aftale": "BareEl",
+     "kr": 468
     }
    }
   },
@@ -343,6 +412,10 @@
     "2026-12-20": {
      "aftale": "Looad Energy",
      "kr": 644
+    },
+    "2027-01-01": {
+     "aftale": "Looad Energy",
+     "kr": 1004
     }
    }
   },
@@ -361,6 +434,10 @@
     "2026-12-20": {
      "aftale": "evdk Elaftale",
      "kr": 804
+    },
+    "2027-01-01": {
+     "aftale": "evdk Elaftale",
+     "kr": 1044
     }
    }
   },
@@ -377,6 +454,10 @@
      "kr": 1508
     },
     "2026-12-20": {
+     "aftale": "Variabel Garanti",
+     "kr": 1508
+    },
+    "2027-01-01": {
      "aftale": "Variabel Garanti",
      "kr": 1508
     }
@@ -397,6 +478,10 @@
     "2026-12-20": {
      "aftale": "Greenbow Elaftale",
      "kr": 768
+    },
+    "2027-01-01": {
+     "aftale": "Greenbow Elaftale",
+     "kr": 768
     }
    }
   },
@@ -405,6 +490,10 @@
    "med_fra": "2026-12-03",
    "priser": {
     "2026-12-20": {
+     "aftale": "BasisVind",
+     "kr": 200
+    },
+    "2027-01-01": {
      "aftale": "BasisVind",
      "kr": 200
     }
@@ -417,6 +506,10 @@
     "2026-12-20": {
      "aftale": "SpotEl",
      "kr": 656
+    },
+    "2027-01-01": {
+     "aftale": "SpotEl",
+     "kr": 656
     }
    }
   },
@@ -425,6 +518,10 @@
    "med_fra": "2026-12-03",
    "priser": {
     "2026-12-20": {
+     "aftale": "TimeEnergi",
+     "kr": 490
+    },
+    "2027-01-01": {
      "aftale": "TimeEnergi",
      "kr": 490
     }
@@ -437,6 +534,10 @@
     "2026-12-20": {
      "aftale": "REN SPAR",
      "kr": 480
+    },
+    "2027-01-01": {
+     "aftale": "REN SPAR",
+     "kr": 480
     }
    }
   },
@@ -445,6 +546,10 @@
    "med_fra": "2026-12-10",
    "priser": {
     "2026-12-20": {
+     "aftale": "Flex el",
+     "kr": 680
+    },
+    "2027-01-01": {
      "aftale": "Flex el",
      "kr": 680
     }
